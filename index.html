@@ -457,6 +457,69 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 6px}
 .foot-in .fbrand span{color:var(--orange2)}
 .foot-in p{margin:0;line-height:1.62}
 
+
+/* ============ LIVE + CREDITS ============ */
+.live-meta{color:var(--faint);font-size:.88rem;line-height:1.5;margin:5px 0 0;min-height:1.35em}
+.live-meta.error{color:#fda4af}
+.credits-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 18px}
+.credits-stat{padding:22px 24px}
+.credits-stat b{display:block;font-size:clamp(1.8rem,4vw,2.5rem);line-height:1;color:var(--gold);font-weight:900}
+.credits-stat span{display:block;color:var(--muted);font-weight:700;margin-top:8px;line-height:1.45}
+.credits-toolbar{display:grid;grid-template-columns:minmax(230px,1.45fr) minmax(190px,.9fr) minmax(180px,.8fr) auto;gap:14px;align-items:end;padding:22px;margin-bottom:16px}
+.credits-field label{display:block;font-weight:800;margin:0 0 8px}
+.credits-field input,.credits-field select{width:100%;min-height:52px;border-radius:12px;border:1px solid var(--line);background:#050b18;color:var(--ink);padding:12px 14px;font:inherit;font-size:1rem}
+.credits-field input:focus,.credits-field select:focus{border-color:var(--gold);outline:none}
+.credits-reset{min-height:52px}
+.credits-count{color:var(--muted);font-weight:800;margin:0 0 14px}
+.credits-count strong{color:var(--gold)}
+.credits-list{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:rgba(11,28,54,.45)}
+.credits-head,.credit-row{display:grid;grid-template-columns:minmax(250px,1.45fr) minmax(190px,.95fr) minmax(150px,.72fr) auto;gap:20px;align-items:center;padding:17px 22px}
+.credits-head{background:rgba(19,46,87,.72);color:var(--faint);font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.credit-row{border-top:1px solid var(--line)}
+.credit-row:nth-child(even){background:rgba(184,198,220,.025)}
+.credit-track{min-width:0}
+.credit-track strong{display:block;font-size:1.02rem;line-height:1.35;overflow-wrap:anywhere}
+.credit-track span{display:block;color:var(--gold);font-weight:700;line-height:1.45;margin-top:3px;overflow-wrap:anywhere}
+.credit-band span,.credit-license span{display:block;line-height:1.5;overflow-wrap:anywhere}
+.credit-band .credit-band-name{color:var(--ink);font-weight:800}
+.credit-band .credit-genre{color:var(--muted);margin-top:2px}
+.credit-license{color:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:.84rem}
+.credit-license a{color:var(--gold);text-decoration:none}
+.credit-license a:hover{text-decoration:underline}
+.credit-source{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:9px 15px;border:1px solid var(--line-strong);border-radius:999px;color:var(--gold);font-weight:800;text-decoration:none;white-space:nowrap;background:rgba(245,184,76,.07)}
+.credit-source:hover{background:rgba(245,184,76,.14);border-color:var(--gold)}
+.credits-empty{padding:34px 24px;color:var(--muted);line-height:1.65;text-align:center}
+.credits-note{color:var(--faint);line-height:1.68;margin:18px 0 0;max-width:58rem}
+.credits-note a{font-weight:800}
+.library-cta{margin-top:22px}
+.foot-credits{border:0;background:none;color:var(--gold);font-weight:800;padding:8px 0;min-height:44px}
+.foot-credits:hover{text-decoration:underline}
+@media (max-width:1020px){
+  .tabbar .nav-btn{font-size:.68rem;padding-left:1px;padding-right:1px}
+  .tabbar .nav-btn svg{width:20px;height:20px}
+  .credits-toolbar{grid-template-columns:1fr 1fr}
+  .credits-search{grid-column:1/-1}
+  .credits-reset{justify-self:start}
+  .credits-head{display:none}
+  .credit-row{grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;padding:20px}
+  .credit-track{grid-column:1/-1}
+  .credit-band{grid-column:1}
+  .credit-license{grid-column:1}
+  .credit-source{grid-column:2;grid-row:2/4;align-self:center}
+}
+@media (max-width:560px){
+  .credits-stats{grid-template-columns:repeat(3,1fr);gap:10px}
+  .credits-stat{padding:16px 14px}
+  .credits-stat b{font-size:1.45rem}
+  .credits-stat span{font-size:.82rem;margin-top:6px}
+  .credits-toolbar{grid-template-columns:1fr;padding:19px}
+  .credits-search{grid-column:auto}
+  .credits-reset{width:100%}
+  .credit-row{grid-template-columns:1fr;padding:19px}
+  .credit-track,.credit-band,.credit-license,.credit-source{grid-column:1;grid-row:auto}
+  .credit-source{justify-self:start;margin-top:4px}
+}
+
 /* ============ MINI PLAYER / TAB BAR ============ */
 .mini{
   position:fixed;z-index:70;left:calc(var(--sidebar) + 18px);right:18px;bottom:16px;
@@ -556,6 +619,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 6px}
       <button class="nav-btn" type="button" data-view-btn="palinsesto" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span data-i18n="navSchedule">Palinsesto</span></button>
       <button class="nav-btn" type="button" data-view-btn="programmi" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg><span data-i18n="navPrograms">Programmi</span></button>
       <button class="nav-btn" type="button" data-view-btn="podcast" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span data-i18n="navPodcast">Podcast</span></button>
+      <button class="nav-btn" type="button" data-view-btn="crediti" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg><span data-i18n="navCredits">Crediti</span></button>
       <button class="nav-btn" type="button" data-view-btn="altro" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span data-i18n="tabMore">Altro</span></button>
     </nav>
     <div class="side-label" data-i18n="sideStation">Stazione</div>
@@ -606,8 +670,8 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 6px}
               <p class="slogan">Storie, musica e gente vera</p>
               <p class="intro" data-i18n="intro">Titoli di Coda è la radio online H24 di Peppe da Grotte, in provincia di Agrigento, Sicilia: musica esclusivamente strumentale divisa in fasce orarie, tra storie di paese, ospiti veri e giochi. Da ascoltare ovunque — anche in auto.</p>
               <div class="genre-strip" aria-label="Reggae, blues, jazz, hip hop strumentale, dub, drum and bass, funk, rock, metal e classica">
-                <span>Reggae</span><span>Blues</span><span>Jazz</span><span>Hip Hop strumentale</span>
-                <span class="soft">Dub</span><span class="soft">Drum and Bass</span><span class="soft">Funk</span><span class="soft">Rock</span><span class="soft">Metal</span><span class="soft">Classica</span>
+                <span>Jazz</span><span>Blues</span><span>Funk</span><span>Reggae</span>
+                <span class="soft">Dub</span><span class="soft">Giapponese</span><span class="soft">Classica</span><span class="soft">Hip Hop strumentale</span><span class="soft">Drum and Bass</span><span class="soft">Rock</span><span class="soft">Metal</span>
               </div>
               <div class="waveform" aria-hidden="true">
                 <i style="height:32%"></i><i style="height:58%"></i><i style="height:42%"></i><i style="height:78%"></i><i style="height:52%"></i><i style="height:92%"></i><i style="height:64%"></i><i style="height:38%"></i><i style="height:82%"></i><i style="height:56%"></i><i style="height:100%"></i><i style="height:70%"></i><i style="height:44%"></i><i style="height:86%"></i><i style="height:60%"></i><i style="height:96%"></i><i style="height:50%"></i><i style="height:74%"></i><i style="height:40%"></i><i style="height:88%"></i><i style="height:62%"></i><i style="height:46%"></i><i style="height:80%"></i><i style="height:54%"></i><i style="height:68%"></i><i style="height:36%"></i><i style="height:84%"></i><i style="height:58%"></i><i style="height:72%"></i><i style="height:42%"></i>
@@ -622,9 +686,10 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 6px}
                 <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
               </button>
               <div class="player-meta">
-                <div class="now-label" data-i18n="nowLabel">In onda</div>
+                <div class="now-label" data-i18n="nowLabel">Brano in onda</div>
                 <h2 id="nowTitle">Titoli di Coda</h2>
                 <p class="track-line" id="trackLine"></p>
+                <p class="live-meta" id="liveMeta" role="status" aria-live="polite"></p>
                 <p class="status" id="status" role="status" aria-live="polite"></p>
               </div>
               <div class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -693,48 +758,48 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 6px}
         <section class="card seo-intro" aria-labelledby="seoTitle">
           <h2 id="seoTitle" data-i18n="seoTitle">Titoli di Coda Grotte: radio online H24 da Agrigento, Sicilia</h2>
           <p data-i18n="seoText1">Cerchi una radio online da ascoltare a Grotte, in provincia di Agrigento, o ovunque in Sicilia e in Italia? Titoli di Coda trasmette in streaming 24 ore su 24: premi play su questa pagina e ascoltala gratis da telefono, computer e, via Bluetooth, anche in auto. Accanto alla musica trovi La Tana, il podcast di storie vere con gente del territorio.</p>
-          <p data-i18n="seoText2">La nuova programmazione di Titoli di Coda è dedicata alla musica esclusivamente strumentale, divisa in fasce orarie: reggae e dub al mattino; blues, jazz, funk e hip hop strumentale al pomeriggio; drum and bass, rock e metal strumentali la sera; musica classica, jazz, dub e musica giapponese strumentale di notte. La libreria strumentale è in allestimento e cresce gradualmente, brano per brano, solo con licenze documentate.</p>
+          <p data-i18n="seoText2">La programmazione di Titoli di Coda è dedicata alla musica esclusivamente strumentale, divisa in cinque fasce orarie: jazz e blues dalle 06:00 alle 10:00; funk, reggae e dub dalle 10:00 alle 15:00; musica giapponese e classica dalle 15:00 alle 19:00; hip hop, rap strumentale e drum and bass dalle 19:00 alle 23:00; rock e metal strumentali dalle 23:00 alle 06:00. La libreria comprende 553 brani con crediti, licenze e fonti documentati.</p>
         </section>
 
         <div class="section-head">
           <div>
             <h2><span data-i18n="soundTitleA">Il suono</span> <span class="accent">Titoli di Coda</span></h2>
-            <p data-i18n="soundText">Solo musica strumentale, niente voci: ogni genere ha la sua fascia oraria, dal reggae del mattino alla classica della notte.</p>
+            <p data-i18n="soundText">Solo musica strumentale, niente voci: jazz e blues al mattino, funk, reggae e dub nel pomeriggio, giapponese e classica al tramonto, beat la sera, rock e metal di notte.</p>
           </div>
           <button class="link-btn" type="button" data-goto="altro" data-anchor="suono" data-i18n="discoverSound">Scopri il suono</button>
         </div>
         <div class="sound-grid">
           <article class="card sound-card">
             <div class="wave" aria-hidden="true"><i style="height:35%"></i><i style="height:70%"></i><i style="height:45%"></i><i style="height:95%"></i><i style="height:55%"></i><i style="height:85%"></i><i style="height:40%"></i><i style="height:75%"></i><i style="height:100%"></i><i style="height:60%"></i><i style="height:80%"></i><i style="height:45%"></i></div>
-            <h3><span class="accent">Reggae</span> &amp; Dub</h3>
-            <p class="tagline" data-i18n="reggaeTag">Il groove morbido del mattino</p>
-            <p data-i18n="reggaeD">Basso profondo, chitarre in levare ed echi dub: reggae e dub strumentali aprono la giornata di Titoli di Coda con calma e ritmo.</p>
+            <h3><span class="accent">Jazz</span> &amp; Blues</h3>
+            <p class="tagline" data-i18n="reggaeTag">Il risveglio strumentale</p>
+            <p data-i18n="reggaeD">Dalle 06:00 alle 10:00 jazz e blues esclusivamente strumentali: chitarre, fiati, groove e improvvisazione per iniziare la giornata.</p>
           </article>
           <article class="card sound-card">
             <div class="wave" aria-hidden="true"><i style="height:60%"></i><i style="height:100%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:100%"></i><i style="height:65%"></i><i style="height:95%"></i><i style="height:50%"></i><i style="height:100%"></i><i style="height:70%"></i><i style="height:90%"></i><i style="height:60%"></i></div>
-            <h3><span class="accent">Blues</span> &amp; Jazz</h3>
-            <p class="tagline" data-i18n="bluesTag">Chitarre, fiati e improvvisazione</p>
-            <p data-i18n="bluesD">Blues, jazz e funk strumentali per il pomeriggio: groove veri, assoli e quel calore che accompagna senza coprire le voci di chi hai vicino.</p>
+            <h3><span class="accent">Funk, Reggae</span> &amp; Dub</h3>
+            <p class="tagline" data-i18n="bluesTag">Groove, basso ed echi</p>
+            <p data-i18n="bluesD">Dalle 10:00 alle 15:00 funk, reggae e dub strumentali: basso profondo, chitarre in levare ed echi per il cuore della giornata.</p>
           </article>
           <article class="card sound-card">
             <div class="wave" aria-hidden="true"><i style="height:45%"></i><i style="height:65%"></i><i style="height:40%"></i><i style="height:80%"></i><i style="height:50%"></i><i style="height:70%"></i><i style="height:45%"></i><i style="height:85%"></i><i style="height:55%"></i><i style="height:75%"></i><i style="height:40%"></i><i style="height:65%"></i></div>
-            <h3><span class="accent">Hip Hop</span> &amp; Drum and Bass</h3>
-            <p class="tagline" data-i18n="beatTag">Beat senza voci, energia pura</p>
-            <p data-i18n="beatD">Basi hip hop e rap rigorosamente strumentali e drum and bass per la sera, insieme a rock e metal senza canto: solo strumenti e ritmo.</p>
+            <h3><span class="accent">Beat, Rock</span> &amp; Metal</h3>
+            <p class="tagline" data-i18n="beatTag">Energia serale e notturna</p>
+            <p data-i18n="beatD">Dalle 19:00 hip hop, rap strumentale e drum and bass; dalle 23:00 rock e metal strumentali fino alle 06:00. Solo strumenti e ritmo.</p>
           </article>
         </div>
 
         <div class="section-head">
           <div>
             <h2><span data-i18n="progTitleA">I</span> <span class="accent" data-i18n="progTitleB">programmi</span></h2>
-            <p data-i18n="progText">Cinque programmi, una sola radio: storie parlate, groove strumentale, energia serale, notte classica e giochi. Ognuno nella sua fascia del palinsesto.</p>
+            <p data-i18n="progText">Cinque programmi, una sola radio: storie parlate, groove pomeridiano, energia serale, rock e metal notturni e giochi. Ognuno nella sua fascia del palinsesto.</p>
           </div>
           <button class="link-btn" type="button" data-goto="programmi" data-i18n="allPrograms">Tutti i programmi</button>
         </div>
         <div class="programs">
           <article class="card program"><div class="p-num" aria-hidden="true">01</div><div class="kind" data-i18n="prog1K">Podcast</div><h3>La Tana</h3><p data-i18n="prog1D">Conversazioni vere con gente vera: giovani, lavoratori stagionali, artisti e imprenditori raccontano la loro storia senza filtri.</p><div class="tags"><span data-i18n="tagStories">Storie</span><span data-i18n="tagGuests">Ospiti</span></div></article>
-          <article class="card program"><div class="p-num" aria-hidden="true">02</div><div class="kind" data-i18n="prog2K">Pomeriggio</div><h3>Groove Creativo</h3><p data-i18n="prog2D">Blues, jazz, funk e hip hop strumentale in rotazione: il pomeriggio di Titoli di Coda suona caldo, ritmato e senza voci.</p><div class="tags"><span>Blues</span><span>Jazz</span><span>Funk</span></div></article>
-          <article class="card program"><div class="p-num" aria-hidden="true">03</div><div class="kind" data-i18n="prog3K">Sera</div><h3>Energia Creativa</h3><p data-i18n="prog3D">Drum and bass, rock e metal strumentali, con basi hip hop senza voci: la sera di Titoli di Coda sale di giri, tra dirette, ospiti e community.</p><div class="tags"><span>Drum and Bass</span><span>Rock</span><span>Metal</span><span data-i18n="tagLive">Diretta</span></div></article>
+          <article class="card program"><div class="p-num" aria-hidden="true">02</div><div class="kind" data-i18n="prog2K">Pomeriggio</div><h3>Groove Creativo</h3><p data-i18n="prog2D">Funk, reggae e dub esclusivamente strumentali dalle 10:00 alle 15:00: groove caldo e ritmato, senza voci.</p><div class="tags"><span>Funk</span><span>Reggae</span><span>Dub</span></div></article>
+          <article class="card program"><div class="p-num" aria-hidden="true">03</div><div class="kind" data-i18n="prog3K">Sera</div><h3>Energia Creativa</h3><p data-i18n="prog3D">Hip hop, rap strumentale e drum and bass dalle 19:00 alle 23:00: la sera di Titoli di Coda sale di giri, senza voci.</p><div class="tags"><span>Hip Hop strumentale</span><span>Rap strumentale</span><span>Drum and Bass</span></div></article>
         </div>
       </section>
 
@@ -743,52 +808,52 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 6px}
         <div class="view-head">
           <div class="vh-eyebrow">Titoli di Coda · H24</div>
           <h2><span data-i18n="onAirTitleA">In onda,</span> <span class="accent" data-i18n="onAirTitleB">H24</span></h2>
-          <p data-i18n="onAirText">Titoli di Coda suona H24 con musica esclusivamente strumentale: ogni fascia oraria ha i suoi generi, dal reggae del mattino alla classica della notte. La fascia in onda adesso, ora di Roma, è evidenziata.</p>
+          <p data-i18n="onAirText">Titoli di Coda suona H24 con musica esclusivamente strumentale in cinque fasce: jazz e blues, funk, reggae e dub, giapponese e classica, hip hop, rap strumentale e drum and bass, rock e metal. La fascia corrente, ora di Roma, è evidenziata.</p>
         </div>
         <p class="now-line" id="nowLine"></p>
         <div class="timeline" id="schedule">
           <article class="slot" data-slot="morning">
-            <div class="time">07:00<br>12:00</div><div class="rail" aria-hidden="true"><i></i></div>
+            <div class="time">06:00<br>10:00</div><div class="rail" aria-hidden="true"><i></i></div>
             <div>
-              <h3><span data-i18n="slotMorningT">Mattina reggae e dub</span><span class="now-badge" data-i18n="nowBadge">In onda ora</span></h3>
-              <p data-i18n="slotMorningD">Reggae, dub, funk e jazz leggero, solo strumentali: groove morbido per partire, con notizie locali ed eventi del giorno tra un brano e l'altro.</p>
-              <div class="tags"><span>Reggae</span><span>Dub</span><span>Funk</span><span>Jazz</span></div>
+              <h3><span data-i18n="slotMorningT">Mattina Jazz &amp; Blues</span><span class="now-badge" data-i18n="nowBadge">In onda ora</span></h3>
+              <p data-i18n="slotMorningD">Jazz e blues esclusivamente strumentali per iniziare la giornata con groove, chitarre, fiati e improvvisazione.</p>
+              <div class="tags"><span>Jazz</span><span>Blues</span></div>
             </div>
           </article>
           <article class="slot" data-slot="afternoon">
-            <div class="time">12:00<br>18:00</div><div class="rail" aria-hidden="true"><i></i></div>
+            <div class="time">10:00<br>15:00</div><div class="rail" aria-hidden="true"><i></i></div>
             <div>
-              <h3><span data-i18n="slotAfternoonT">Pomeriggio blues e jazz</span><span class="now-badge" data-i18n="nowBadge">In onda ora</span></h3>
-              <p data-i18n="slotAfternoonD">Blues, jazz, funk e hip hop strumentale in rotazione, con le repliche di La Tana per chi si è perso la puntata.</p>
-              <div class="tags"><span>Blues</span><span>Jazz</span><span>Funk</span><span>Hip Hop strumentale</span></div>
+              <h3><span data-i18n="slotAfternoonT">Pomeriggio Funk, Reggae &amp; Dub</span><span class="now-badge" data-i18n="nowBadge">In onda ora</span></h3>
+              <p data-i18n="slotAfternoonD">Funk, reggae e dub strumentali: basso profondo, chitarre in levare ed echi per il cuore della giornata.</p>
+              <div class="tags"><span>Funk</span><span>Reggae strumentale</span><span>Dub</span></div>
+            </div>
+          </article>
+          <article class="slot" data-slot="sunset">
+            <div class="time">15:00<br>19:00</div><div class="rail" aria-hidden="true"><i></i></div>
+            <div>
+              <h3><span data-i18n="slotSunsetT">Tramonto Giapponese &amp; Classica</span><span class="now-badge" data-i18n="nowBadge">In onda ora</span></h3>
+              <p data-i18n="slotSunsetD">Musica giapponese strumentale e musica classica per rallentare, concentrarsi e accompagnare il tramonto.</p>
+              <div class="tags"><span>Giapponese strumentale</span><span>Classica</span></div>
             </div>
           </article>
           <article class="slot" data-slot="evening">
-            <div class="time">18:00<br>23:00</div><div class="rail" aria-hidden="true"><i></i></div>
+            <div class="time">19:00<br>23:00</div><div class="rail" aria-hidden="true"><i></i></div>
             <div>
-              <h3><span data-i18n="slotEveningT">Sera energia strumentale</span><span class="now-badge" data-i18n="nowBadge">In onda ora</span></h3>
-              <p data-i18n="slotEveningD">Drum and bass, rock e metal strumentali e basi hip hop senza voci, tra dirette con Peppe, ospiti, giochi e messaggi della community.</p>
-              <div class="tags"><span>Drum and Bass</span><span>Rock</span><span>Metal</span><span data-i18n="tagLive">Diretta</span></div>
+              <h3><span data-i18n="slotEveningT">Sera Hip Hop, Rap strumentale &amp; Drum and Bass</span><span class="now-badge" data-i18n="nowBadge">In onda ora</span></h3>
+              <p data-i18n="slotEveningD">Hip hop, rap esclusivamente strumentale e drum and bass: beat senza voci ed energia per la sera.</p>
+              <div class="tags"><span>Hip Hop strumentale</span><span>Rap strumentale</span><span>Drum and Bass</span></div>
             </div>
           </article>
           <article class="slot" data-slot="night">
-            <div class="time">23:00<br>07:00</div><div class="rail" aria-hidden="true"><i></i></div>
+            <div class="time">23:00<br>06:00</div><div class="rail" aria-hidden="true"><i></i></div>
             <div>
-              <h3><span data-i18n="slotNightT">Notte classica e jazz</span><span class="now-badge" data-i18n="nowBadge">In onda ora</span></h3>
-              <p data-i18n="slotNightD">Musica classica, jazz notturno, dub e musica giapponese strumentale per chi guida, lavora o tira tardi.</p>
-              <div class="tags"><span>Classica</span><span>Jazz</span><span>Dub</span><span>Giapponese strumentale</span></div>
-            </div>
-          </article>
-          <article class="slot" data-slot="weekend">
-            <div class="time" data-i18n="slotWeekendTime">Sabato e domenica</div><div class="rail" aria-hidden="true"><i></i></div>
-            <div>
-              <h3><span data-i18n="slotWeekendT">Weekend strumentale</span><span class="now-badge" data-i18n="nowBadgeWeekend">Questo weekend</span></h3>
-              <p data-i18n="slotWeekendD">Tutti i generi strumentali della radio, ospiti, tornei, partite ed eventi dal territorio: il fine settimana è della community.</p>
-              <div class="tags"><span data-i18n="tagAllGenres">Tutti i generi</span><span data-i18n="tagGuests">Ospiti</span><span data-i18n="tagGames">Giochi</span><span data-i18n="tagStories">Storie</span></div>
+              <h3><span data-i18n="slotNightT">Notte Rock &amp; Metal strumentale</span><span class="now-badge" data-i18n="nowBadge">In onda ora</span></h3>
+              <p data-i18n="slotNightD">Rock e metal esclusivamente strumentali per chi guida, lavora o tira tardi, fino alle 06:00.</p>
+              <div class="tags"><span>Rock strumentale</span><span>Metal strumentale</span></div>
             </div>
           </article>
         </div>
-        <p class="honest-note" data-i18n="scheduleNote">La nuova libreria strumentale è in allestimento: le fasce orarie indicano la direzione della programmazione, ora di Roma, e la rotazione si aggiorna gradualmente. Dirette, ospiti ed eventi possono variare il palinsesto.</p>
+        <p class="honest-note" data-i18n="scheduleNote">Le cinque fasce seguono l’ora di Roma e si ripetono ogni giorno. Dentro ogni fascia i brani ruotano in shuffle; la fascia corrente è evidenziata automaticamente.</p>
       </section>
 
       <!-- ============ VIEW: PROGRAMMI ============ -->
@@ -796,13 +861,13 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 6px}
         <div class="view-head">
           <div class="vh-eyebrow">Titoli di Coda</div>
           <h2><span data-i18n="progTitleA">I</span> <span class="accent" data-i18n="progTitleB">programmi</span></h2>
-          <p data-i18n="progText">Cinque programmi, una sola radio: storie parlate, groove strumentale, energia serale, notte classica e giochi. Ognuno nella sua fascia del palinsesto.</p>
+          <p data-i18n="progText">Cinque programmi, una sola radio: storie parlate, groove pomeridiano, energia serale, rock e metal notturni e giochi. Ognuno nella sua fascia del palinsesto.</p>
         </div>
         <div class="programs">
           <article class="card program"><div class="p-num" aria-hidden="true">01</div><div class="kind" data-i18n="prog1K">Podcast</div><h3>La Tana</h3><p data-i18n="prog1D">Conversazioni vere con gente vera: giovani, lavoratori stagionali, artisti e imprenditori raccontano la loro storia senza filtri.</p><div class="p-meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span data-i18n="prog1When">Podcast + repliche</span></span><span data-i18n="tagStories">Storie</span><span data-i18n="tagGuests">Ospiti</span></div></article>
-          <article class="card program"><div class="p-num" aria-hidden="true">02</div><div class="kind" data-i18n="prog2K">Pomeriggio</div><h3>Groove Creativo</h3><p data-i18n="prog2D">Blues, jazz, funk e hip hop strumentale in rotazione: il pomeriggio di Titoli di Coda suona caldo, ritmato e senza voci.</p><div class="p-meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>12:00 – 18:00</span><span>Blues</span><span>Jazz</span><span>Funk</span></div></article>
-          <article class="card program"><div class="p-num" aria-hidden="true">03</div><div class="kind" data-i18n="prog3K">Sera</div><h3>Energia Creativa</h3><p data-i18n="prog3D">Drum and bass, rock e metal strumentali, con basi hip hop senza voci: la sera di Titoli di Coda sale di giri, tra dirette, ospiti e community.</p><div class="p-meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>18:00 – 23:00</span><span>Drum and Bass</span><span>Rock</span><span>Metal</span><span data-i18n="tagLive">Diretta</span></div></article>
-          <article class="card program"><div class="p-num" aria-hidden="true">04</div><div class="kind" data-i18n="prog4K">Notte</div><h3>Notte Creativa</h3><p data-i18n="prog4D">Musica classica, jazz notturno, dub e musica giapponese strumentale: la colonna sonora di chi guida, lavora o tira tardi.</p><div class="p-meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>23:00 – 07:00</span><span>Classica</span><span>Jazz</span><span>Dub</span></div></article>
+          <article class="card program"><div class="p-num" aria-hidden="true">02</div><div class="kind" data-i18n="prog2K">Pomeriggio</div><h3>Groove Creativo</h3><p data-i18n="prog2D">Funk, reggae e dub esclusivamente strumentali dalle 10:00 alle 15:00: groove caldo e ritmato, senza voci.</p><div class="p-meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>10:00 – 15:00</span><span>Funk</span><span>Reggae</span><span>Dub</span></div></article>
+          <article class="card program"><div class="p-num" aria-hidden="true">03</div><div class="kind" data-i18n="prog3K">Sera</div><h3>Energia Creativa</h3><p data-i18n="prog3D">Hip hop, rap strumentale e drum and bass dalle 19:00 alle 23:00: la sera di Titoli di Coda sale di giri, senza voci.</p><div class="p-meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>19:00 – 23:00</span><span>Hip Hop strumentale</span><span>Rap strumentale</span><span>Drum and Bass</span></div></article>
+          <article class="card program"><div class="p-num" aria-hidden="true">04</div><div class="kind" data-i18n="prog4K">Notte</div><h3>Notte Creativa</h3><p data-i18n="prog4D">Rock e metal esclusivamente strumentali dalle 23:00 alle 06:00: la colonna sonora di chi guida, lavora o tira tardi.</p><div class="p-meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>23:00 – 06:00</span><span>Rock strumentale</span><span>Metal strumentale</span></div></article>
           <article class="card program"><div class="p-num" aria-hidden="true">05</div><div class="kind" data-i18n="prog5K">Community</div><h3 data-i18n="prog5T">Giochi e Gente Vera</h3><p data-i18n="prog5D">Scacchi, tornei e serate con gli amici: il lato giocoso di Titoli di Coda, collegato al mondo Fox'n Games.</p><div class="p-meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span data-i18n="prog5When">Weekend</span></span><span>Fox'n Games</span><span data-i18n="tagTournaments">Tornei</span></div></article>
         </div>
       </section>
@@ -844,63 +909,104 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 6px}
         </div>
       </section>
 
+      <!-- ============ VIEW: CREDITI ============ -->
+      <section class="view" data-view="crediti" aria-label="Crediti">
+        <div class="view-head">
+          <div class="vh-eyebrow">Titoli di Coda · 553</div>
+          <h2><span data-i18n="creditsTitleA">Crediti e</span> <span class="accent" data-i18n="creditsTitleB">licenze</span></h2>
+          <p data-i18n="creditsIntro">Tutti i 553 brani strumentali in rotazione su Titoli di Coda, con artista, titolo, fascia, genere, licenza e link alla fonte. Cerca un artista o un titolo, oppure filtra per fascia e genere.</p>
+        </div>
+        <div class="credits-stats">
+          <div class="card credits-stat"><b id="creditsTotal">553</b><span data-i18n="creditsStatsTracks">brani strumentali in rotazione</span></div>
+          <div class="card credits-stat"><b id="creditsArtists">99</b><span data-i18n="creditsStatsArtists">artisti accreditati</span></div>
+          <div class="card credits-stat"><b id="creditsHours">34,83</b><span data-i18n="creditsStatsHours">ore di musica strumentale</span></div>
+        </div>
+        <div class="card credits-toolbar">
+          <div class="credits-field credits-search">
+            <label for="creditsSearch" data-i18n="creditsSearchL">Cerca artista o titolo</label>
+            <input type="search" id="creditsSearch" autocomplete="off" data-i18n-ph="creditsSearchPh" placeholder="Es. HoliznaCC0">
+          </div>
+          <div class="credits-field">
+            <label for="creditsBand" data-i18n="creditsBandL">Fascia oraria</label>
+            <select id="creditsBand"></select>
+          </div>
+          <div class="credits-field">
+            <label for="creditsGenre" data-i18n="creditsGenreL">Genere</label>
+            <select id="creditsGenre"></select>
+          </div>
+          <button class="pill-btn credits-reset" id="creditsReset" type="button" data-i18n="creditsReset">Mostra tutti</button>
+        </div>
+        <p class="credits-count" id="creditsCount" role="status" aria-live="polite"></p>
+        <div class="credits-list">
+          <div class="credits-head" aria-hidden="true">
+            <span data-i18n="creditsTrackArtist">Titolo · Artista</span>
+            <span data-i18n="creditsBandGenre">Fascia · Genere</span>
+            <span data-i18n="creditsLicense">Licenza</span>
+            <span data-i18n="creditsSource">Fonte</span>
+          </div>
+          <div id="creditsRows"></div>
+        </div>
+        <p class="credits-note"><span data-i18n="creditsNote">Artisti e titoli sono riportati come nelle fonti originali. Per segnalare un credito da correggere o chiedere la rimozione di un brano, scrivi a</span> <a href="mailto:peppevolpe@outlook.com">peppevolpe@outlook.com</a>.</p>
+      </section>
+
       <!-- ============ VIEW: ALTRO ============ -->
       <section class="view" data-view="altro" aria-label="Altro">
         <div class="view-head">
           <div class="vh-eyebrow">Titoli di Coda</div>
           <h2><span data-i18n="moreTitleA">La stazione,</span> <span class="accent" data-i18n="moreTitleB">in dettaglio</span></h2>
-          <p data-i18n="moreIntro">Il suono, la libreria legale, l'ascolto in auto e sui dispositivi, la community e le domande frequenti.</p>
+          <p data-i18n="moreIntro">Il suono, la libreria legale con crediti e licenze, l'ascolto in auto e sui dispositivi, la community e le domande frequenti.</p>
         </div>
 
         <div id="suono">
           <div class="section-head" style="margin-top:8px">
             <div>
               <h2><span data-i18n="soundTitleA">Il suono</span> <span class="accent">Titoli di Coda</span></h2>
-              <p data-i18n="soundText">Solo musica strumentale, niente voci: ogni genere ha la sua fascia oraria, dal reggae del mattino alla classica della notte.</p>
+              <p data-i18n="soundText">Solo musica strumentale, niente voci: jazz e blues al mattino, funk, reggae e dub nel pomeriggio, giapponese e classica al tramonto, beat la sera, rock e metal di notte.</p>
             </div>
           </div>
           <div class="sound-grid">
             <article class="card sound-card">
               <div class="wave" aria-hidden="true"><i style="height:35%"></i><i style="height:70%"></i><i style="height:45%"></i><i style="height:95%"></i><i style="height:55%"></i><i style="height:85%"></i><i style="height:40%"></i><i style="height:75%"></i><i style="height:100%"></i><i style="height:60%"></i><i style="height:80%"></i><i style="height:45%"></i></div>
-              <h3><span class="accent">Reggae</span> &amp; Dub</h3>
-              <p class="tagline" data-i18n="reggaeTag">Il groove morbido del mattino</p>
-              <p data-i18n="reggaeD">Basso profondo, chitarre in levare ed echi dub: reggae e dub strumentali aprono la giornata di Titoli di Coda con calma e ritmo.</p>
+              <h3><span class="accent">Jazz</span> &amp; Blues</h3>
+              <p class="tagline" data-i18n="reggaeTag">Il risveglio strumentale</p>
+              <p data-i18n="reggaeD">Dalle 06:00 alle 10:00 jazz e blues esclusivamente strumentali: chitarre, fiati, groove e improvvisazione per iniziare la giornata.</p>
             </article>
             <article class="card sound-card">
               <div class="wave" aria-hidden="true"><i style="height:60%"></i><i style="height:100%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:100%"></i><i style="height:65%"></i><i style="height:95%"></i><i style="height:50%"></i><i style="height:100%"></i><i style="height:70%"></i><i style="height:90%"></i><i style="height:60%"></i></div>
-              <h3><span class="accent">Blues</span> &amp; Jazz</h3>
-              <p class="tagline" data-i18n="bluesTag">Chitarre, fiati e improvvisazione</p>
-              <p data-i18n="bluesD">Blues, jazz e funk strumentali per il pomeriggio: groove veri, assoli e quel calore che accompagna senza coprire le voci di chi hai vicino.</p>
+              <h3><span class="accent">Funk, Reggae</span> &amp; Dub</h3>
+              <p class="tagline" data-i18n="bluesTag">Groove, basso ed echi</p>
+              <p data-i18n="bluesD">Dalle 10:00 alle 15:00 funk, reggae e dub strumentali: basso profondo, chitarre in levare ed echi per il cuore della giornata.</p>
             </article>
             <article class="card sound-card">
               <div class="wave" aria-hidden="true"><i style="height:45%"></i><i style="height:65%"></i><i style="height:40%"></i><i style="height:80%"></i><i style="height:50%"></i><i style="height:70%"></i><i style="height:45%"></i><i style="height:85%"></i><i style="height:55%"></i><i style="height:75%"></i><i style="height:40%"></i><i style="height:65%"></i></div>
-              <h3><span class="accent">Hip Hop</span> &amp; Drum and Bass</h3>
-              <p class="tagline" data-i18n="beatTag">Beat senza voci, energia pura</p>
-              <p data-i18n="beatD">Basi hip hop e rap rigorosamente strumentali e drum and bass per la sera, insieme a rock e metal senza canto: solo strumenti e ritmo.</p>
+              <h3><span class="accent">Beat, Rock</span> &amp; Metal</h3>
+              <p class="tagline" data-i18n="beatTag">Energia serale e notturna</p>
+              <p data-i18n="beatD">Dalle 19:00 hip hop, rap strumentale e drum and bass; dalle 23:00 rock e metal strumentali fino alle 06:00. Solo strumenti e ritmo.</p>
             </article>
           </div>
           <div class="more-genres">
             <h3 data-i18n="moreGenresTitle">Tutti i generi strumentali, al momento giusto</h3>
-            <p data-i18n="moreText">Ogni genere strumentale entra nella sua fascia oraria: reggae e dub al mattino, blues e jazz al pomeriggio, energia la sera, classica di notte.</p>
+            <p data-i18n="moreText">Ogni genere strumentale entra nella sua fascia oraria: jazz e blues al mattino; funk, reggae e dub nel pomeriggio; giapponese e classica al tramonto; beat la sera; rock e metal di notte.</p>
             <div class="chips">
-              <span>Reggae</span><span>Dub</span><span>Blues</span><span>Jazz</span><span>Funk</span><span data-i18n="genreHip">Hip hop strumentale</span><span>Rap strumentale</span><span>Drum and Bass</span><span>Rock strumentale</span><span>Metal strumentale</span><span>Classica</span><span>Musica giapponese strumentale</span>
+              <span>Jazz</span><span>Blues</span><span>Funk</span><span>Reggae strumentale</span><span>Dub</span><span>Musica giapponese strumentale</span><span>Classica</span><span data-i18n="genreHip">Hip hop strumentale</span><span>Rap strumentale</span><span>Drum and Bass</span><span>Rock strumentale</span><span>Metal strumentale</span>
             </div>
           </div>
-          <p class="ref-note"><strong data-i18n="refLabel">La regola Titoli di Coda:</strong> <span data-i18n="refText">solo musica esclusivamente strumentale, senza voci né cori, divisa in fasce orarie. In onda vanno solo brani con licenza documentata o permesso degli artisti; la libreria cresce gradualmente.</span></p>
+          <p class="ref-note"><strong data-i18n="refLabel">La regola Titoli di Coda:</strong> <span data-i18n="refText">solo musica esclusivamente strumentale, senza voci né cori, divisa in cinque fasce orarie. In onda vanno solo brani con licenza, fonte e credito documentati nella pagina Crediti.</span></p>
         </div>
 
         <div id="libreria">
           <div class="section-head">
             <div>
               <h2><span data-i18n="libTitleA">Musica libera,</span> <span class="accent" data-i18n="libTitleB">diritti in regola</span></h2>
-              <p data-i18n="libText">La nuova rotazione strumentale H24 di Titoli di Coda viene costruita brano per brano, solo con musica che si può trasmettere davvero.</p>
+              <p data-i18n="libText">La rotazione strumentale H24 di Titoli di Coda comprende 553 brani e 34,83 ore di musica, solo con licenze e fonti documentate.</p>
             </div>
           </div>
           <div class="card library">
             <div>
               <h3 data-i18n="libH">Una libreria legale per suonare H24</h3>
               <p data-i18n="libP1">La rotazione attinge a netlabel e artisti che pubblicano con licenze Creative Commons: ogni brano entra in onda con fonte, licenza e credito all'artista documentati.</p>
-              <p data-i18n="libP2">La libreria strumentale è in allestimento e cresce gradualmente, genere per genere e fascia per fascia. I brani commerciali senza permesso restano fuori, anche quelli che ci piacciono di più.</p>
+              <p data-i18n="libP2">Ogni brano è elencato nella pagina Crediti con artista, titolo, fascia, genere, licenza e link alla fonte. I brani senza licenza documentata restano fuori dalla rotazione.</p>
+              <button class="pill-btn primary library-cta" type="button" data-goto="crediti"><span data-i18n="creditsOpen">Apri crediti e licenze</span></button>
             </div>
             <ul>
               <li><span><strong>Creative Commons</strong> — <span data-i18n="libLi1">licenze verificate brano per brano, prima di andare in onda.</span></span></li>
@@ -1028,9 +1134,9 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 6px}
             <details><summary data-i18n="faq1Q">Come si ascolta Titoli di Coda?</summary><p data-i18n="faq1A">Da questa pagina, con il pulsante play: su telefono, computer e, via Bluetooth, anche dalle casse dell'auto. Titoli di Coda è in onda 24 ore su 24, con dirette e repliche nel palinsesto. C'è anche il link stream diretto, da incollare nelle app radio.</p></details>
             <details><summary data-i18n="faq2Q">Perché serve internet?</summary><p data-i18n="faq2A">Titoli di Coda è una radio internet, non una frequenza FM: l'audio viaggia in streaming attraverso la connessione. In auto consuma pochi dati, come una normale radio online.</p></details>
             <details><summary data-i18n="faq3Q">E Android Auto, CarPlay e le directory radio?</summary><p data-i18n="faq3A">La stazione è presente su Radio Browser e segnalata a myTuner: cercala nelle app radio compatibili. In auto si ascolta anche via Bluetooth da questa pagina o col link stream diretto.</p></details>
-            <details><summary data-i18n="faq5Q">Che musica suona Titoli di Coda?</summary><p data-i18n="faq5A">Solo musica esclusivamente strumentale, divisa in fasce orarie: reggae, dub, blues, jazz, funk, hip hop e rap strumentali, drum and bass, rock e metal strumentali, musica classica e musica giapponese strumentale. La libreria è in allestimento e cresce gradualmente.</p></details>
-            <details><summary data-i18n="faq6Q">La radio suona davvero H24?</summary><p data-i18n="faq6A">Sì: lo stream è attivo giorno e notte, con rotazione continua. La nuova libreria strumentale viene caricata gradualmente, così la programmazione per fasce orarie si completa man mano.</p></details>
-            <details><summary data-i18n="faq4Q">E la musica? I diritti?</summary><p data-i18n="faq4A">In rotazione entrano solo brani Creative Commons di netlabel e artisti indipendenti, con licenza e credito documentati, oppure brani autorizzati direttamente da chi li ha fatti. La musica commerciale senza permesso resta fuori.</p></details>
+            <details><summary data-i18n="faq5Q">Che musica suona Titoli di Coda?</summary><p data-i18n="faq5A">Solo musica esclusivamente strumentale in cinque fasce: jazz e blues dalle 06:00; funk, reggae e dub dalle 10:00; giapponese e classica dalle 15:00; hip hop, rap strumentale e drum and bass dalle 19:00; rock e metal strumentali dalle 23:00.</p></details>
+            <details><summary data-i18n="faq6Q">La radio suona davvero H24?</summary><p data-i18n="faq6A">Sì: lo stream è attivo giorno e notte con 553 brani strumentali in rotazione nelle cinque fasce orarie, ora di Roma.</p></details>
+            <details><summary data-i18n="faq4Q">E la musica? I diritti?</summary><p data-i18n="faq4A">In rotazione entrano solo brani con licenza e fonte documentate. Nella pagina Crediti trovi tutti i 553 brani con artista, titolo, fascia, genere, licenza e link alla fonte.</p></details>
           </div>
         </div>
       </section>
@@ -1039,6 +1145,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 6px}
         <div class="foot-in">
           <p><span class="fbrand">TITOLI <span>DI CODA</span></span> — Storie, musica e gente vera</p>
           <p class="foot-contact"><span data-i18n="contactLabel">Email di contatto</span>: <a href="mailto:peppevolpe@outlook.com">peppevolpe@outlook.com</a></p>
+          <button class="foot-credits" type="button" data-goto="crediti" data-i18n="creditsOpen">Crediti e licenze</button>
           <p><span data-i18n="footBy">Un progetto di Peppe</span> · Grotte (Agrigento), Sicilia · <span id="year"></span></p>
         </div>
       </footer>
@@ -1057,7 +1164,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 6px}
     <b id="miniTitle">Titoli di Coda</b>
     <span id="miniStatus"></span>
   </div>
-  <span class="mini-genres">Reggae · Jazz · Funk · Drum and Bass</span>
+  <span class="mini-genres">Jazz · Funk · Classica · Drum and Bass · Metal</span>
   <div class="eq" id="miniEq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 </div>
 
@@ -1067,7 +1174,8 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 6px}
   <button class="nav-btn" type="button" data-view-btn="palinsesto" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span data-i18n="navSchedule">Palinsesto</span></button>
   <button class="nav-btn" type="button" data-view-btn="programmi" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg><span data-i18n="navPrograms">Programmi</span></button>
   <button class="nav-btn" type="button" data-view-btn="podcast" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span data-i18n="navPodcast">Podcast</span></button>
-  <button class="nav-btn" type="button" data-view-btn="altro" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span data-i18n="tabMore">Altro</span></button>
+  <button class="nav-btn" type="button" data-view-btn="crediti" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg><span data-i18n="navCredits">Crediti</span></button>
+      <button class="nav-btn" type="button" data-view-btn="altro" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span data-i18n="tabMore">Altro</span></button>
 </nav>
 
 <script>
@@ -1082,6 +1190,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 6px}
      browser, senza toccare lo stream pubblico.
      ============================================================ */
   var STREAM_URL = "https://eu1.playnhost.com:8443/25948/stream";
+  var STATUS_URL = "https://eu1.playnhost.com:8443/25948/status-json.xsl";
 
   var LS_LANG = "titoliDiCodaLang";
   var LS_STREAM = "titoliDiCodaStreamUrl";
@@ -1161,7 +1270,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 6px}
       listenersMany:"{n} ascoltatori collegati",
       progTitleA:"I",
       progTitleB:"programmi",
-      progText:"Cinque programmi, una sola radio: storie parlate, groove strumentale, energia serale, notte classica e giochi. Ognuno nella sua fascia del palinsesto.",
+      progText:"Cinque programmi, una sola radio: storie parlate, groove pomeridiano, energia serale, rock e metal notturni e giochi. Ognuno nella sua fascia del palinsesto.",
       prog1K:"Podcast",
       prog1D:"Conversazioni vere con gente vera: giovani, lavoratori stagionali, artisti e imprenditori raccontano la loro storia senza filtri.",
       prog2K:"Pomeriggio",
@@ -1732,6 +1841,165 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 6px}
     if (I18N[k]) Object.keys(APP_I18N[k]).forEach(function(key){ I18N[k][key] = APP_I18N[k][key]; });
   });
 
+
+  var EXTRA_I18N = {
+    it:{
+      navCredits:"Crediti", nowLabel:"Brano in onda", liveLoading:"Aggiornamento del brano in onda…",
+      liveUpdated:"Aggiornato alle {time}", liveUnavailable:"Titolo live momentaneamente non disponibile",
+      liveNoTitle:"Titolo del brano non fornito dallo stream", nowLinePlain:"Adesso in onda: {slot}.",
+      slotMorningT:"Mattina Jazz & Blues", slotMorningD:"Jazz e blues esclusivamente strumentali per iniziare la giornata con groove, chitarre, fiati e improvvisazione.",
+      slotAfternoonT:"Pomeriggio Funk, Reggae & Dub", slotAfternoonD:"Funk, reggae e dub strumentali: basso profondo, chitarre in levare ed echi per il cuore della giornata.",
+      slotSunsetT:"Tramonto Giapponese & Classica", slotSunsetD:"Musica giapponese strumentale e musica classica per rallentare, concentrarsi e accompagnare il tramonto.",
+      slotEveningT:"Sera Hip Hop, Rap strumentale & Drum and Bass", slotEveningD:"Hip hop, rap esclusivamente strumentale e drum and bass: beat senza voci ed energia per la sera.",
+      slotNightT:"Notte Rock & Metal strumentale", slotNightD:"Rock e metal esclusivamente strumentali per chi guida, lavora o tira tardi, fino alle 06:00.",
+      onAirText:"Titoli di Coda suona H24 con musica esclusivamente strumentale in cinque fasce: jazz e blues, funk, reggae e dub, giapponese e classica, hip hop, rap strumentale e drum and bass, rock e metal. La fascia corrente, ora di Roma, è evidenziata.",
+      scheduleNote:"Le cinque fasce seguono l’ora di Roma e si ripetono ogni giorno. Dentro ogni fascia i brani ruotano in shuffle; la fascia corrente è evidenziata automaticamente.",
+      seoText2:"La programmazione di Titoli di Coda è dedicata alla musica esclusivamente strumentale, divisa in cinque fasce orarie: jazz e blues dalle 06:00 alle 10:00; funk, reggae e dub dalle 10:00 alle 15:00; musica giapponese e classica dalle 15:00 alle 19:00; hip hop, rap strumentale e drum and bass dalle 19:00 alle 23:00; rock e metal strumentali dalle 23:00 alle 06:00. La libreria comprende 553 brani con crediti, licenze e fonti documentati.",
+      soundText:"Solo musica strumentale, niente voci: jazz e blues al mattino, funk, reggae e dub nel pomeriggio, giapponese e classica al tramonto, beat la sera, rock e metal di notte.",
+      reggaeTag:"Il risveglio strumentale", reggaeD:"Dalle 06:00 alle 10:00 jazz e blues esclusivamente strumentali: chitarre, fiati, groove e improvvisazione per iniziare la giornata.",
+      bluesTag:"Groove, basso ed echi", bluesD:"Dalle 10:00 alle 15:00 funk, reggae e dub strumentali: basso profondo, chitarre in levare ed echi per il cuore della giornata.",
+      beatTag:"Energia serale e notturna", beatD:"Dalle 19:00 hip hop, rap strumentale e drum and bass; dalle 23:00 rock e metal strumentali fino alle 06:00. Solo strumenti e ritmo.",
+      moreText:"Ogni genere strumentale entra nella sua fascia oraria: jazz e blues al mattino; funk, reggae e dub nel pomeriggio; giapponese e classica al tramonto; beat la sera; rock e metal di notte.",
+      refText:"solo musica esclusivamente strumentale, senza voci né cori, divisa in cinque fasce orarie. In onda vanno solo brani con licenza, fonte e credito documentati nella pagina Crediti.",
+      prog2D:"Funk, reggae e dub esclusivamente strumentali dalle 10:00 alle 15:00: groove caldo e ritmato, senza voci.",
+      prog3D:"Hip hop, rap strumentale e drum and bass dalle 19:00 alle 23:00: la sera di Titoli di Coda sale di giri, senza voci.",
+      prog4D:"Rock e metal esclusivamente strumentali dalle 23:00 alle 06:00: la colonna sonora di chi guida, lavora o tira tardi.",
+      libText:"La rotazione strumentale H24 di Titoli di Coda comprende 553 brani e 34,83 ore di musica, solo con licenze e fonti documentate.",
+      libP2:"Ogni brano è elencato nella pagina Crediti con artista, titolo, fascia, genere, licenza e link alla fonte. I brani senza licenza documentata restano fuori dalla rotazione.",
+      faq4A:"In rotazione entrano solo brani con licenza e fonte documentate. Nella pagina Crediti trovi tutti i 553 brani con artista, titolo, fascia, genere, licenza e link alla fonte.",
+      faq5A:"Solo musica esclusivamente strumentale in cinque fasce: jazz e blues dalle 06:00; funk, reggae e dub dalle 10:00; giapponese e classica dalle 15:00; hip hop, rap strumentale e drum and bass dalle 19:00; rock e metal strumentali dalle 23:00.",
+      faq6A:"Sì: lo stream è attivo giorno e notte con 553 brani strumentali in rotazione nelle cinque fasce orarie, ora di Roma.",
+      moreIntro:"Il suono, la libreria legale con crediti e licenze, l'ascolto in auto e sui dispositivi, la community e le domande frequenti.",
+      progText:"Cinque programmi, una sola radio: storie parlate, groove pomeridiano, energia serale, rock e metal notturni e giochi. Ognuno nella sua fascia del palinsesto.",
+      creditsTitleA:"Crediti e", creditsTitleB:"licenze",
+      creditsIntro:"Tutti i 553 brani strumentali in rotazione su Titoli di Coda, con artista, titolo, fascia, genere, licenza e link alla fonte. Cerca un artista o un titolo, oppure filtra per fascia e genere.",
+      creditsStatsTracks:"brani strumentali in rotazione", creditsStatsArtists:"artisti accreditati", creditsStatsHours:"ore di musica strumentale",
+      creditsSearchL:"Cerca artista o titolo", creditsSearchPh:"Es. HoliznaCC0", creditsBandL:"Fascia oraria", creditsGenreL:"Genere",
+      creditsAllBands:"Tutte le fasce", creditsAllGenres:"Tutti i generi", creditsReset:"Mostra tutti",
+      creditsCount:"{shown} di {total} brani", creditsEmpty:"Nessun brano corrisponde alla ricerca. Prova a cambiare artista, fascia o genere.",
+      creditsTrackArtist:"Titolo · Artista", creditsBandGenre:"Fascia · Genere", creditsLicense:"Licenza", creditsSource:"Fonte",
+      creditsSourceLink:"Apri fonte", creditsOpen:"Crediti e licenze",
+      creditsNote:"Artisti e titoli sono riportati come nelle fonti originali. Per segnalare un credito da correggere o chiedere la rimozione di un brano, scrivi a"
+    },
+    en:{
+      navCredits:"Credits", nowLabel:"Now playing", liveLoading:"Updating the current track…",
+      liveUpdated:"Updated at {time}", liveUnavailable:"Live track title temporarily unavailable",
+      liveNoTitle:"The stream is not providing a track title", nowLinePlain:"On air now: {slot}.",
+      slotMorningT:"Morning Jazz & Blues", slotMorningD:"Exclusively instrumental jazz and blues to start the day with groove, guitars, horns and improvisation.",
+      slotAfternoonT:"Afternoon Funk, Reggae & Dub", slotAfternoonD:"Instrumental funk, reggae and dub: deep bass, offbeat guitars and echoes for the heart of the day.",
+      slotSunsetT:"Sunset Japanese & Classical", slotSunsetD:"Instrumental Japanese music and classical music to slow down, focus and accompany the sunset.",
+      slotEveningT:"Evening Hip Hop, Instrumental Rap & Drum and Bass", slotEveningD:"Hip hop, exclusively instrumental rap and drum and bass: voiceless beats and evening energy.",
+      slotNightT:"Night Instrumental Rock & Metal", slotNightD:"Exclusively instrumental rock and metal for night drivers, night workers and night owls, until 06:00.",
+      onAirText:"Titoli di Coda plays 24/7 with exclusively instrumental music in five bands: jazz and blues; funk, reggae and dub; Japanese and classical; hip hop, instrumental rap and drum and bass; rock and metal. The current band, Rome time, is highlighted.",
+      scheduleNote:"The five bands follow Rome time and repeat every day. Tracks shuffle within each band; the current band is highlighted automatically.",
+      seoText2:"Titoli di Coda programming is devoted to exclusively instrumental music in five time bands: jazz and blues from 06:00 to 10:00; funk, reggae and dub from 10:00 to 15:00; Japanese and classical music from 15:00 to 19:00; hip hop, instrumental rap and drum and bass from 19:00 to 23:00; instrumental rock and metal from 23:00 to 06:00. The library contains 553 tracks with documented credits, licences and sources.",
+      soundText:"Instrumental music only, no vocals: jazz and blues in the morning, funk, reggae and dub in the afternoon, Japanese and classical at sunset, beats in the evening, rock and metal at night.",
+      reggaeTag:"The instrumental wake-up", reggaeD:"From 06:00 to 10:00, exclusively instrumental jazz and blues: guitars, horns, groove and improvisation to start the day.",
+      bluesTag:"Groove, bass and echoes", bluesD:"From 10:00 to 15:00, instrumental funk, reggae and dub: deep bass, offbeat guitars and echoes for the heart of the day.",
+      beatTag:"Evening and night energy", beatD:"From 19:00, hip hop, instrumental rap and drum and bass; from 23:00, instrumental rock and metal until 06:00. Instruments and rhythm only.",
+      moreText:"Every instrumental genre has its time band: jazz and blues in the morning; funk, reggae and dub in the afternoon; Japanese and classical at sunset; beats in the evening; rock and metal at night.",
+      refText:"exclusively instrumental music only, with no vocals or choirs, divided into five time bands. Only tracks with documented licence, source and credit on the Credits page go on air.",
+      prog2D:"Exclusively instrumental funk, reggae and dub from 10:00 to 15:00: warm, rhythmic groove with no vocals.",
+      prog3D:"Hip hop, instrumental rap and drum and bass from 19:00 to 23:00: Titoli di Coda turns up the evening energy, with no vocals.",
+      prog4D:"Exclusively instrumental rock and metal from 23:00 to 06:00: the soundtrack for night drivers, night workers and night owls.",
+      libText:"Titoli di Coda's 24/7 instrumental rotation contains 553 tracks and 34.83 hours of music, only with documented licences and sources.",
+      libP2:"Every track is listed on the Credits page with artist, title, band, genre, licence and source link. Tracks without a documented licence stay out of the rotation.",
+      faq4A:"Only tracks with a documented licence and source enter the rotation. The Credits page lists all 553 tracks with artist, title, band, genre, licence and source link.",
+      faq5A:"Exclusively instrumental music in five bands: jazz and blues from 06:00; funk, reggae and dub from 10:00; Japanese and classical from 15:00; hip hop, instrumental rap and drum and bass from 19:00; instrumental rock and metal from 23:00.",
+      faq6A:"Yes: the stream runs day and night with 553 instrumental tracks rotating through the five time bands, Rome time.",
+      moreIntro:"The sound, the legal library with credits and licences, listening in the car and on devices, the community and the frequently asked questions.",
+      progText:"Five programmes, one radio station: spoken stories, afternoon groove, evening energy, night rock and metal, and games. Each in its own schedule band.",
+      creditsTitleA:"Credits and", creditsTitleB:"licences",
+      creditsIntro:"All 553 instrumental tracks in rotation on Titoli di Coda, with artist, title, band, genre, licence and source link. Search for an artist or title, or filter by band and genre.",
+      creditsStatsTracks:"instrumental tracks in rotation", creditsStatsArtists:"credited artists", creditsStatsHours:"hours of instrumental music",
+      creditsSearchL:"Search artist or title", creditsSearchPh:"E.g. HoliznaCC0", creditsBandL:"Time band", creditsGenreL:"Genre",
+      creditsAllBands:"All bands", creditsAllGenres:"All genres", creditsReset:"Show all",
+      creditsCount:"{shown} of {total} tracks", creditsEmpty:"No track matches your search. Try a different artist, band or genre.",
+      creditsTrackArtist:"Title · Artist", creditsBandGenre:"Band · Genre", creditsLicense:"Licence", creditsSource:"Source",
+      creditsSourceLink:"Open source", creditsOpen:"Credits and licences",
+      creditsNote:"Artists and titles are shown as in the original sources. To report a credit that needs correcting or request a track removal, write to"
+    },
+    fr:{
+      navCredits:"Crédits", nowLabel:"Morceau en cours", liveLoading:"Mise à jour du morceau en cours…",
+      liveUpdated:"Mis à jour à {time}", liveUnavailable:"Titre du morceau temporairement indisponible",
+      liveNoTitle:"Le flux ne fournit pas le titre du morceau", nowLinePlain:"À l'antenne en ce moment : {slot}.",
+      slotMorningT:"Matin Jazz & Blues", slotMorningD:"Jazz et blues exclusivement instrumentaux pour commencer la journée avec groove, guitares, cuivres et improvisation.",
+      slotAfternoonT:"Après-midi Funk, Reggae & Dub", slotAfternoonD:"Funk, reggae et dub instrumentaux : basse profonde, guitares en contretemps et échos pour le cœur de la journée.",
+      slotSunsetT:"Coucher de soleil Japonais & Classique", slotSunsetD:"Musique japonaise instrumentale et musique classique pour ralentir, se concentrer et accompagner le coucher du soleil.",
+      slotEveningT:"Soir Hip Hop, Rap instrumental & Drum and Bass", slotEveningD:"Hip hop, rap exclusivement instrumental et drum and bass : beats sans voix et énergie du soir.",
+      slotNightT:"Nuit Rock & Metal instrumentaux", slotNightD:"Rock et metal exclusivement instrumentaux pour la route de nuit, le travail de nuit et les couche-tard, jusqu'à 06:00.",
+      onAirText:"Titoli di Coda joue 24 h/24 avec de la musique exclusivement instrumentale en cinq tranches : jazz et blues ; funk, reggae et dub ; japonais et classique ; hip hop, rap instrumental et drum and bass ; rock et metal. La tranche actuelle, heure de Rome, est mise en évidence.",
+      scheduleNote:"Les cinq tranches suivent l’heure de Rome et se répètent chaque jour. Les morceaux sont mélangés dans chaque tranche ; la tranche actuelle est mise en évidence automatiquement.",
+      seoText2:"La programmation de Titoli di Coda est dédiée à la musique exclusivement instrumentale, en cinq tranches horaires : jazz et blues de 06:00 à 10:00 ; funk, reggae et dub de 10:00 à 15:00 ; musique japonaise et classique de 15:00 à 19:00 ; hip hop, rap instrumental et drum and bass de 19:00 à 23:00 ; rock et metal instrumentaux de 23:00 à 06:00. La bibliothèque comprend 553 morceaux avec crédits, licences et sources documentés.",
+      soundText:"Musique instrumentale uniquement, sans voix : jazz et blues le matin, funk, reggae et dub l'après-midi, japonais et classique au coucher du soleil, beats le soir, rock et metal la nuit.",
+      reggaeTag:"Le réveil instrumental", reggaeD:"De 06:00 à 10:00, jazz et blues exclusivement instrumentaux : guitares, cuivres, groove et improvisation pour commencer la journée.",
+      bluesTag:"Groove, basse et échos", bluesD:"De 10:00 à 15:00, funk, reggae et dub instrumentaux : basse profonde, guitares en contretemps et échos pour le cœur de la journée.",
+      beatTag:"Énergie du soir et de la nuit", beatD:"Dès 19:00, hip hop, rap instrumental et drum and bass ; dès 23:00, rock et metal instrumentaux jusqu'à 06:00. Instruments et rythme uniquement.",
+      moreText:"Chaque genre instrumental a sa tranche horaire : jazz et blues le matin ; funk, reggae et dub l'après-midi ; japonais et classique au coucher du soleil ; beats le soir ; rock et metal la nuit.",
+      refText:"musique exclusivement instrumentale uniquement, sans voix ni chœurs, en cinq tranches horaires. Seuls les morceaux avec licence, source et crédit documentés sur la page Crédits passent à l'antenne.",
+      prog2D:"Funk, reggae et dub exclusivement instrumentaux de 10:00 à 15:00 : un groove chaud et rythmé, sans voix.",
+      prog3D:"Hip hop, rap instrumental et drum and bass de 19:00 à 23:00 : Titoli di Coda monte en énergie le soir, sans voix.",
+      prog4D:"Rock et metal exclusivement instrumentaux de 23:00 à 06:00 : la bande-son de la route de nuit, du travail de nuit et des couche-tard.",
+      libText:"La rotation instrumentale 24 h/24 de Titoli di Coda comprend 553 morceaux et 34,83 heures de musique, uniquement avec licences et sources documentées.",
+      libP2:"Chaque morceau est répertorié sur la page Crédits avec artiste, titre, tranche, genre, licence et lien vers la source. Les morceaux sans licence documentée restent hors rotation.",
+      faq4A:"Seuls les morceaux avec licence et source documentées entrent en rotation. La page Crédits répertorie les 553 morceaux avec artiste, titre, tranche, genre, licence et lien vers la source.",
+      faq5A:"Musique exclusivement instrumentale en cinq tranches : jazz et blues dès 06:00 ; funk, reggae et dub dès 10:00 ; japonais et classique dès 15:00 ; hip hop, rap instrumental et drum and bass dès 19:00 ; rock et metal instrumentaux dès 23:00.",
+      faq6A:"Oui : le flux fonctionne jour et nuit avec 553 morceaux instrumentaux en rotation dans les cinq tranches horaires, heure de Rome.",
+      moreIntro:"Le son, la bibliothèque légale avec crédits et licences, l'écoute en voiture et sur les appareils, la communauté et les questions fréquentes.",
+      progText:"Cinq programmes, une seule radio : histoires parlées, groove de l'après-midi, énergie du soir, rock et metal de nuit et jeux. Chacun dans sa tranche du programme.",
+      creditsTitleA:"Crédits et", creditsTitleB:"licences",
+      creditsIntro:"Les 553 morceaux instrumentaux en rotation sur Titoli di Coda, avec artiste, titre, tranche, genre, licence et lien vers la source. Cherche un artiste ou un titre, ou filtre par tranche et genre.",
+      creditsStatsTracks:"morceaux instrumentaux en rotation", creditsStatsArtists:"artistes crédités", creditsStatsHours:"heures de musique instrumentale",
+      creditsSearchL:"Chercher un artiste ou un titre", creditsSearchPh:"Ex. HoliznaCC0", creditsBandL:"Tranche horaire", creditsGenreL:"Genre",
+      creditsAllBands:"Toutes les tranches", creditsAllGenres:"Tous les genres", creditsReset:"Tout afficher",
+      creditsCount:"{shown} morceaux sur {total}", creditsEmpty:"Aucun morceau ne correspond à la recherche. Essaie un autre artiste, une autre tranche ou un autre genre.",
+      creditsTrackArtist:"Titre · Artiste", creditsBandGenre:"Tranche · Genre", creditsLicense:"Licence", creditsSource:"Source",
+      creditsSourceLink:"Ouvrir la source", creditsOpen:"Crédits et licences",
+      creditsNote:"Les artistes et les titres sont indiqués comme dans les sources originales. Pour signaler un crédit à corriger ou demander le retrait d'un morceau, écris à"
+    },
+    de:{
+      navCredits:"Credits", nowLabel:"Aktueller Titel", liveLoading:"Aktueller Titel wird aktualisiert…",
+      liveUpdated:"Aktualisiert um {time}", liveUnavailable:"Live-Titel vorübergehend nicht verfügbar",
+      liveNoTitle:"Der Stream liefert keinen Songtitel", nowLinePlain:"Jetzt auf Sendung: {slot}.",
+      slotMorningT:"Morgen Jazz & Blues", slotMorningD:"Ausschließlich instrumentaler Jazz und Blues zum Tagesstart, mit Groove, Gitarren, Bläsern und Improvisation.",
+      slotAfternoonT:"Nachmittag Funk, Reggae & Dub", slotAfternoonD:"Instrumentaler Funk, Reggae und Dub: tiefer Bass, Offbeat-Gitarren und Echos für die Tagesmitte.",
+      slotSunsetT:"Sonnenuntergang Japanisch & Klassik", slotSunsetD:"Instrumentale japanische Musik und klassische Musik zum Entschleunigen, Konzentrieren und für den Sonnenuntergang.",
+      slotEveningT:"Abend Hip Hop, instrumentaler Rap & Drum and Bass", slotEveningD:"Hip Hop, ausschließlich instrumentaler Rap und Drum and Bass: Beats ohne Stimmen und Energie für den Abend.",
+      slotNightT:"Nacht Instrumentaler Rock & Metal", slotNightD:"Ausschließlich instrumentaler Rock und Metal für Nachtfahrten, Nachtschichten und Nachteulen, bis 06:00.",
+      onAirText:"Titoli di Coda spielt rund um die Uhr ausschließlich instrumentale Musik in fünf Zeitfenstern: Jazz und Blues; Funk, Reggae und Dub; Japanisch und Klassik; Hip Hop, instrumentaler Rap und Drum and Bass; Rock und Metal. Das aktuelle Zeitfenster, Rom-Zeit, ist hervorgehoben.",
+      scheduleNote:"Die fünf Zeitfenster folgen der Rom-Zeit und wiederholen sich täglich. Die Tracks werden in jedem Zeitfenster gemischt; das aktuelle Zeitfenster wird automatisch hervorgehoben.",
+      seoText2:"Das Programm von Titoli di Coda ist ausschließlich instrumentaler Musik in fünf Zeitfenstern gewidmet: Jazz und Blues von 06:00 bis 10:00; Funk, Reggae und Dub von 10:00 bis 15:00; japanische und klassische Musik von 15:00 bis 19:00; Hip Hop, instrumentaler Rap und Drum and Bass von 19:00 bis 23:00; instrumentaler Rock und Metal von 23:00 bis 06:00. Die Bibliothek umfasst 553 Tracks mit dokumentierten Credits, Lizenzen und Quellen.",
+      soundText:"Nur instrumentale Musik, keine Stimmen: morgens Jazz und Blues, nachmittags Funk, Reggae und Dub, bei Sonnenuntergang Japanisch und Klassik, abends Beats, nachts Rock und Metal.",
+      reggaeTag:"Instrumentales Aufwachen", reggaeD:"Von 06:00 bis 10:00 ausschließlich instrumentaler Jazz und Blues: Gitarren, Bläser, Groove und Improvisation zum Tagesstart.",
+      bluesTag:"Groove, Bass und Echos", bluesD:"Von 10:00 bis 15:00 instrumentaler Funk, Reggae und Dub: tiefer Bass, Offbeat-Gitarren und Echos für die Tagesmitte.",
+      beatTag:"Energie für Abend und Nacht", beatD:"Ab 19:00 Hip Hop, instrumentaler Rap und Drum and Bass; ab 23:00 instrumentaler Rock und Metal bis 06:00. Nur Instrumente und Rhythmus.",
+      moreText:"Jedes instrumentale Genre hat sein Zeitfenster: morgens Jazz und Blues; nachmittags Funk, Reggae und Dub; bei Sonnenuntergang Japanisch und Klassik; abends Beats; nachts Rock und Metal.",
+      refText:"nur ausschließlich instrumentale Musik, ohne Stimmen und Chöre, aufgeteilt in fünf Zeitfenster. Auf Sendung geht nur Musik mit dokumentierter Lizenz, Quelle und Credit auf der Credits-Seite.",
+      prog2D:"Ausschließlich instrumentaler Funk, Reggae und Dub von 10:00 bis 15:00: warmer, rhythmischer Groove ohne Stimmen.",
+      prog3D:"Hip Hop, instrumentaler Rap und Drum and Bass von 19:00 bis 23:00: Titoli di Coda schaltet abends einen Gang höher, ohne Stimmen.",
+      prog4D:"Ausschließlich instrumentaler Rock und Metal von 23:00 bis 06:00: der Soundtrack für Nachtfahrten, Nachtschichten und Nachteulen.",
+      libText:"Die instrumentale Rotation von Titoli di Coda rund um die Uhr umfasst 553 Tracks und 34,83 Stunden Musik, nur mit dokumentierten Lizenzen und Quellen.",
+      libP2:"Jeder Track steht auf der Credits-Seite mit Künstler, Titel, Zeitfenster, Genre, Lizenz und Quellenlink. Tracks ohne dokumentierte Lizenz bleiben außerhalb der Rotation.",
+      faq4A:"In die Rotation kommen nur Tracks mit dokumentierter Lizenz und Quelle. Die Credits-Seite listet alle 553 Tracks mit Künstler, Titel, Zeitfenster, Genre, Lizenz und Quellenlink.",
+      faq5A:"Ausschließlich instrumentale Musik in fünf Zeitfenstern: Jazz und Blues ab 06:00; Funk, Reggae und Dub ab 10:00; Japanisch und Klassik ab 15:00; Hip Hop, instrumentaler Rap und Drum and Bass ab 19:00; instrumentaler Rock und Metal ab 23:00.",
+      faq6A:"Ja: Der Stream läuft Tag und Nacht mit 553 instrumentalen Tracks in Rotation in den fünf Zeitfenstern, Rom-Zeit.",
+      moreIntro:"Der Sound, die legale Bibliothek mit Credits und Lizenzen, Hören im Auto und auf Geräten, die Community und die häufigen Fragen.",
+      progText:"Fünf Programme, ein Radio: gesprochene Geschichten, Nachmittags-Groove, Energie am Abend, Rock und Metal in der Nacht und Spiele — jedes in seinem Zeitfenster.",
+      creditsTitleA:"Credits und", creditsTitleB:"Lizenzen",
+      creditsIntro:"Alle 553 instrumentalen Tracks in Rotation bei Titoli di Coda, mit Künstler, Titel, Zeitfenster, Genre, Lizenz und Quellenlink. Suche nach Künstler oder Titel oder filtere nach Zeitfenster und Genre.",
+      creditsStatsTracks:"instrumentale Tracks in Rotation", creditsStatsArtists:"genannte Künstler", creditsStatsHours:"Stunden instrumentale Musik",
+      creditsSearchL:"Künstler oder Titel suchen", creditsSearchPh:"Z. B. HoliznaCC0", creditsBandL:"Zeitfenster", creditsGenreL:"Genre",
+      creditsAllBands:"Alle Zeitfenster", creditsAllGenres:"Alle Genres", creditsReset:"Alle anzeigen",
+      creditsCount:"{shown} von {total} Tracks", creditsEmpty:"Kein Track passt zur Suche. Versuche einen anderen Künstler, ein anderes Zeitfenster oder Genre.",
+      creditsTrackArtist:"Titel · Künstler", creditsBandGenre:"Zeitfenster · Genre", creditsLicense:"Lizenz", creditsSource:"Quelle",
+      creditsSourceLink:"Quelle öffnen", creditsOpen:"Credits und Lizenzen",
+      creditsNote:"Künstler und Titel sind wie in den Originalquellen angegeben. Um einen Credit korrigieren zu lassen oder die Entfernung eines Tracks zu beantragen, schreib an"
+    }
+  };
+  Object.keys(EXTRA_I18N).forEach(function(k){
+    if (I18N[k]) Object.keys(EXTRA_I18N[k]).forEach(function(key){ I18N[k][key] = EXTRA_I18N[k][key]; });
+  });
+
   var lang = "it";
   try {
     var savedLang = localStorage.getItem(LS_LANG);
@@ -1757,6 +2025,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 6px}
   var configMsg = document.getElementById("configMsg");
   var retryBtn = document.getElementById("retryBtn");
   var trackLine = document.getElementById("trackLine");
+  var liveMeta = document.getElementById("liveMeta");
   var nowTitle = document.getElementById("nowTitle");
   var sideState = document.getElementById("sideState");
   var sideDot = document.getElementById("sideDot");
@@ -1817,17 +2086,37 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 6px}
     }
   }
 
-  var trackTitle = "", listenerCount = null;
+  var trackTitle = "", listenerCount = null, metadataState = "loading", metadataUpdatedAt = null;
+  function listenerText(){
+    if (listenerCount === null || listenerCount === undefined || isNaN(listenerCount)) return "";
+    return listenerCount === 1 ? t("listenersOne") : t("listenersMany").replace("{n}", String(listenerCount));
+  }
   function renderTrack(){
     nowTitle.textContent = trackTitle || "Titoli di Coda";
     if (miniTitle) miniTitle.textContent = trackTitle || "Titoli di Coda";
-    if (listenerCount !== null && listenerCount !== undefined && !isNaN(listenerCount) && listenerCount > 0) {
-      trackLine.textContent = listenerCount === 1 ? t("listenersOne")
-        : t("listenersMany").replace("{n}", String(listenerCount));
-    } else if (typeof slotTitleKey !== "undefined") {
-      trackLine.textContent = t(slotTitleKey[currentSlot()]);
+    var parts = [];
+    if (typeof slotTitleKey !== "undefined" && slotTitleKey[currentSlot()]) parts.push(t(slotTitleKey[currentSlot()]));
+    var listeners = listenerText();
+    if (listeners) parts.push(listeners);
+    trackLine.textContent = parts.join(" · ");
+    if (!liveMeta) return;
+    liveMeta.className = "live-meta" + (metadataState === "error" ? " error" : "");
+    if (metadataState === "loading") {
+      liveMeta.textContent = t("liveLoading");
+    } else if (metadataState === "error") {
+      liveMeta.textContent = t("liveUnavailable");
+    } else if (!trackTitle) {
+      liveMeta.textContent = t("liveNoTitle");
+    } else if (metadataUpdatedAt) {
+      var time = "";
+      try {
+        time = new Intl.DateTimeFormat(lang === "it" ? "it-IT" : lang, {
+          timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+        }).format(metadataUpdatedAt);
+      } catch (e) {}
+      liveMeta.textContent = time ? t("liveUpdated").replace("{time}", time) : "";
     } else {
-      trackLine.textContent = "";
+      liveMeta.textContent = "";
     }
   }
   function icecastStatusUrl(url){
@@ -1839,39 +2128,62 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 6px}
     } catch (e) { return null; }
   }
   function fetchMetadata(){
-    if (!configuredUrl || !window.fetch) return;
-    var statusUrl = icecastStatusUrl(configuredUrl);
-    if (!statusUrl) return;
-    fetch(statusUrl, { cache: "no-store" }).then(function(r){
+    if (!window.fetch) {
+      metadataState = "error";
+      renderTrack();
+      return;
+    }
+    var statusUrl = configuredUrl === STREAM_URL ? STATUS_URL : icecastStatusUrl(configuredUrl);
+    if (!statusUrl) {
+      metadataState = "error";
+      renderTrack();
+      return;
+    }
+    var controller = window.AbortController ? new AbortController() : null;
+    var timeout = controller ? setTimeout(function(){ controller.abort(); }, 8000) : null;
+    var options = { cache: "no-store", headers: { "Accept": "application/json" } };
+    if (controller) options.signal = controller.signal;
+    fetch(statusUrl, options).then(function(r){
       if (!r.ok) throw new Error("status");
       return r.json();
     }).then(function(data){
       var src = data && data.icestats && data.icestats.source;
-      if (!src) return;
+      if (!src) throw new Error("source");
       var list = Array.isArray(src) ? src : [src];
-      var mount = "";
-      try { mount = new URL(configuredUrl).pathname; } catch (e) {}
       var chosen = null;
       list.forEach(function(item){
-        if (!chosen && mount && item.listenurl && item.listenurl.indexOf(mount) !== -1) chosen = item;
+        if (!chosen && item && item.listenurl && /\/stream\/?($|\?)/.test(item.listenurl)) chosen = item;
       });
+      if (!chosen) {
+        list.forEach(function(item){
+          if (!chosen && item && item.server_name === "Titoli di Coda") chosen = item;
+        });
+      }
       if (!chosen) chosen = list[0];
-      if (!chosen) return;
+      if (!chosen) throw new Error("source");
       var title = String(chosen.title || "").trim();
-      if (title && title !== "Titoli di Coda" && !/^unknown/i.test(title)) trackTitle = title;
-      else trackTitle = "";
-      if (typeof chosen.listeners === "number") listenerCount = chosen.listeners;
+      trackTitle = title && title !== "Titoli di Coda" && !/^unknown/i.test(title) ? title : "";
+      var listeners = Number(chosen.listeners);
+      listenerCount = isFinite(listeners) && listeners >= 0 ? listeners : null;
+      metadataState = "ok";
+      metadataUpdatedAt = new Date();
       renderTrack();
+      renderSchedule();
       if ("mediaSession" in navigator && navigator.mediaSession.metadata && trackTitle) {
         try { navigator.mediaSession.metadata.title = trackTitle; } catch (e) {}
       }
-    }).catch(function(){ /* CORS o metadati assenti: si resta onesti, nessun dato inventato */ });
+    }).catch(function(){
+      metadataState = "error";
+      renderTrack();
+    }).then(function(){
+      if (timeout) clearTimeout(timeout);
+    });
   }
   var metadataTimer = null;
   function startMetadata(){
     fetchMetadata();
     clearInterval(metadataTimer);
-    metadataTimer = setInterval(fetchMetadata, 30000);
+    metadataTimer = setInterval(fetchMetadata, 20000);
   }
 
   function setState(s){ state = s; render(); }
@@ -1996,7 +2308,8 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 6px}
     retryCount = 0;
     configMsg.textContent = t("configSaved");
     configMsg.className = "config-msg ok";
-    trackTitle = ""; listenerCount = null;
+    trackTitle = ""; listenerCount = null; metadataState = "loading"; metadataUpdatedAt = null;
+    renderTrack();
     startMetadata();
     if (!wantPlay) setState("ready"); else render();
   });
@@ -2008,7 +2321,9 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 6px}
     try { localStorage.removeItem(LS_STREAM); } catch (e) {}
     audio.removeAttribute("src");
     audio.load();
-    trackTitle = ""; listenerCount = null; clearInterval(metadataTimer);
+    trackTitle = ""; listenerCount = null; metadataState = "loading"; metadataUpdatedAt = null;
+    renderTrack();
+    startMetadata();
     configMsg.textContent = t("configRemoved");
     configMsg.className = "config-msg ok";
     setState(configuredUrl ? "ready" : "preparing");
@@ -2033,24 +2348,26 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 6px}
   }
   function currentSlot(){
     var h = romeNow().hour;
-    if (h >= 7 && h < 12) return "morning";
-    if (h >= 12 && h < 18) return "afternoon";
-    if (h >= 18 && h < 23) return "evening";
+    if (h >= 6 && h < 10) return "morning";
+    if (h >= 10 && h < 15) return "afternoon";
+    if (h >= 15 && h < 19) return "sunset";
+    if (h >= 19 && h < 23) return "evening";
     return "night";
   }
-  var slotTitleKey = { morning:"slotMorningT", afternoon:"slotAfternoonT", evening:"slotEveningT", night:"slotNightT" };
+  var slotTitleKey = { morning:"slotMorningT", afternoon:"slotAfternoonT", sunset:"slotSunsetT", evening:"slotEveningT", night:"slotNightT" };
   function renderSchedule(){
     var slot = currentSlot();
-    var weekend = romeNow().weekend;
     document.querySelectorAll(".slot").forEach(function(el){
-      var name = el.getAttribute("data-slot");
-      el.classList.toggle("active", name === slot || (name === "weekend" && weekend));
+      el.classList.toggle("active", el.getAttribute("data-slot") === slot);
     });
-    document.getElementById("nowLine").innerHTML =
-      t("nowLine").replace("{slot}", t(slotTitleKey[slot]));
-    var order = ["morning", "afternoon", "evening", "night"];
-    var times = { morning:"07:00 – 12:00", afternoon:"12:00 – 18:00", evening:"18:00 – 23:00", night:"23:00 – 07:00" };
-    var descKey = { morning:"slotMorningD", afternoon:"slotAfternoonD", evening:"slotEveningD", night:"slotNightD" };
+    var nowLine = document.getElementById("nowLine");
+    if (nowLine) {
+      nowLine.textContent = t("nowLinePlain").replace("{slot}", t(slotTitleKey[slot])) +
+        (trackTitle ? " — " + trackTitle : "");
+    }
+    var order = ["morning", "afternoon", "sunset", "evening", "night"];
+    var times = { morning:"06:00 – 10:00", afternoon:"10:00 – 15:00", sunset:"15:00 – 19:00", evening:"19:00 – 23:00", night:"23:00 – 06:00" };
+    var descKey = { morning:"slotMorningD", afternoon:"slotAfternoonD", sunset:"slotSunsetD", evening:"slotEveningD", night:"slotNightD" };
     var next = order[(order.indexOf(slot) + 1) % order.length];
     function setText(id, value){ var el = document.getElementById(id); if (el) el.textContent = value; }
     setText("homeNowTitle", t(slotTitleKey[slot]));
@@ -2087,6 +2404,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 6px}
     if (epAudio) epAudio.setAttribute("aria-label", t("epAria"));
     renderSchedule();
     render();
+    refreshCreditsLanguage();
   }
   document.querySelectorAll(".langs button").forEach(function(b){
     b.addEventListener("click", function(){ applyLang(b.getAttribute("data-lang")); });
@@ -2170,8 +2488,744 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 6px}
     }
   });
 
+
+  /* ---------- crediti e licenze ---------- */
+  var CREDITS = [
+    [0,"blues","HoliznaCC0","Blues_Gospel_Beat","CC0 1.0 Universal","https://freemusicarchive.org/music/holiznacc0/left-overs/blues-gospel-beat/"],
+    [0,"blues","HoliznaCC0","Classic","CC0 1.0 Universal","https://freemusicarchive.org/music/holiznacc0/rock-montage/classic/"],
+    [0,"blues","HoliznaCC0","Jams","CC0 1.0 Universal","https://freemusicarchive.org/music/holiznacc0/rock-montage/jams/"],
+    [0,"blues","HoliznaCC0","Ugly Truth","CC0 1.0 Universal","https://freemusicarchive.org/music/holiznacc0/left-overs/ugly-truth/"],
+    [0,"blues","JMHBM","Crunch","CC BY 4.0","https://freemusicarchive.org/music/beat-mekanik/single/crunch-2/"],
+    [0,"blues","JMHBM","Darlin'","CC BY 4.0","https://freemusicarchive.org/music/beat-mekanik/single/darlin/"],
+    [0,"blues","JMHBM","Dirty Dog","CC BY 4.0","https://freemusicarchive.org/music/beat-mekanik/single/dirty-dog/"],
+    [0,"blues","JMHBM","Dirty Dozen","CC BY 4.0","https://freemusicarchive.org/music/beat-mekanik/single/dirty-dozen/"],
+    [0,"blues","JMHBM","Dust Kicker","CC BY 4.0","https://freemusicarchive.org/music/beat-mekanik/single/dust-kicker/"],
+    [0,"blues","JMHBM","Flirty","CC BY 4.0","https://freemusicarchive.org/music/beat-mekanik/single/flirty/"],
+    [0,"blues","JMHBM","Harley Davidson","CC BY 4.0","https://freemusicarchive.org/music/beat-mekanik/single/harley-davidson/"],
+    [0,"blues","JMHBM","Heartache","CC BY 4.0","https://freemusicarchive.org/music/beat-mekanik/single/heartache-1/"],
+    [0,"blues","JMHBM","Jammin'","CC BY 4.0","https://freemusicarchive.org/music/beat-mekanik/single/jammin/"],
+    [0,"blues","JMHBM","Johnny B","CC BY 4.0","https://freemusicarchive.org/music/beat-mekanik/single/johnny-b/"],
+    [0,"blues","JMHBM","LiveWire","CC BY 4.0","https://freemusicarchive.org/music/beat-mekanik/single/livewire/"],
+    [0,"blues","JMHBM","Lonesome Nights","CC BY 4.0","https://freemusicarchive.org/music/beat-mekanik/single/lonesome-nights/"],
+    [0,"blues","JMHBM","Long Way Home","CC BY 4.0","https://freemusicarchive.org/music/beat-mekanik/single/long-way-home-1/"],
+    [0,"blues","JMHBM","Moody","CC BY 4.0","https://freemusicarchive.org/music/beat-mekanik/single/moody/"],
+    [0,"blues","JMHBM","Origin","CC BY 4.0","https://freemusicarchive.org/music/beat-mekanik/single/origin/"],
+    [0,"blues","JMHBM","Pink Soul","CC BY 4.0","https://freemusicarchive.org/music/beat-mekanik/single/pink-soul/"],
+    [0,"blues","JMHBM","Raggedy Anne","CC BY 4.0","https://freemusicarchive.org/music/beat-mekanik/single/raggedy-anne/"],
+    [0,"blues","JMHBM","Road Hog","CC BY 4.0","https://freemusicarchive.org/music/beat-mekanik/single/road-hog/"],
+    [0,"blues","JMHBM","Rusty Roads","CC BY 4.0","https://freemusicarchive.org/music/beat-mekanik/single/rusty-roads/"],
+    [0,"blues","JMHBM","Strut","CC BY 4.0","https://freemusicarchive.org/music/beat-mekanik/single/strut/"],
+    [0,"blues","JMHBM","Submission","CC BY 4.0","https://freemusicarchive.org/music/beat-mekanik/single/submission/"],
+    [0,"blues","Jahzzar","Boulevard St Germain","CC BY-SA 3.0","https://freemusicarchive.org/music/Jahzzar/Paris_Lisboa/Boulevard_St_Germain/"],
+    [0,"blues","Jahzzar","Railroad's Whiskey Co","CC BY-SA 3.0","https://freemusicarchive.org/music/Jahzzar/home-4/Railroads_Whiskey_Co/"],
+    [0,"blues","Justin Allan Arnold","Back Porch Blues","CC BY 4.0","https://ifnesspublishing.wixsite.com/freemp3s/music/back-porch-blues"],
+    [0,"blues","Justin Allan Arnold","Careful There","CC BY 4.0","https://ifnesspublishing.wixsite.com/freemp3s/music/careful-there"],
+    [0,"blues","Justin Allan Arnold","Chicago or Bust","CC BY 4.0","https://ifnesspublishing.wixsite.com/freemp3s/music/chicago-or-bust"],
+    [0,"blues","Justin Allan Arnold","Comedy Groove and Kippers Too","CC BY 4.0","https://ifnesspublishing.wixsite.com/freemp3s/music/comedy-groove-and-kippers-too"],
+    [0,"blues","Justin Allan Arnold","Gentle Men","CC BY 4.0","https://ifnesspublishing.wixsite.com/freemp3s/music/gentle-men"],
+    [0,"blues","Justin Allan Arnold","Louisiana Heist","CC BY 4.0","https://ifnesspublishing.wixsite.com/freemp3s/music/louisiana-heist"],
+    [0,"blues","Justin Allan Arnold","Malcolm Martin Muhammad","CC BY 4.0","https://ifnesspublishing.wixsite.com/freemp3s/music/malcolm-martin-muhammad"],
+    [0,"blues","Justin Allan Arnold","Sunday in the City","CC BY 4.0","https://ifnesspublishing.wixsite.com/freemp3s/music/sunday-in-the-city"],
+    [0,"blues","Justin Allan Arnold","The Constant Criminal","CC BY 4.0","https://ifnesspublishing.wixsite.com/freemp3s/music/the-constant-criminal"],
+    [0,"blues","Kevin MacLeod","DD Groove","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"blues","Kevin MacLeod","Dirt Rhodes","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"blues","Kevin MacLeod","Hustle","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"blues","Kevin MacLeod","Joey's Formal Waltz - Unscented","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"blues","Kevin MacLeod","Matt's Blues","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"blues","Kevin MacLeod","Nile's Blues","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"blues","Kevin MacLeod","OctoBlues","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"blues","Kevin MacLeod","Porch Blues","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"blues","Kevin MacLeod","Slow Burn","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"blues","Kevin MacLeod","Whiskey on the Mississippi","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"blues","Neil Fernandes","Blu Stu","CC BY 4.0","https://freemusicarchive.org/music/neil-fernandes/single/blu-stu/"],
+    [0,"blues","Neil Fernandes","Blues Musing","CC BY 4.0","https://freemusicarchive.org/music/neil-fernandes/single/blues-musing/"],
+    [0,"blues","Neil Fernandes","Calling Card Blues","CC BY 4.0","https://freemusicarchive.org/music/neil-fernandes/single/calling-card-blues/"],
+    [0,"blues","Neil Fernandes","Dropped Bee","CC BY 4.0","https://freemusicarchive.org/music/neil-fernandes/single/dropped-bee/"],
+    [0,"blues","Neil Fernandes","Endless Boogie","CC BY 4.0","https://freemusicarchive.org/music/neil-fernandes/single/endless-boogie/"],
+    [0,"blues","Neil Fernandes","Howlin'","CC BY 4.0","https://freemusicarchive.org/music/neil-fernandes/single/howlin/"],
+    [0,"blues","Neil Fernandes","I've Been Blue","CC BY 4.0","https://freemusicarchive.org/music/neil-fernandes/single/ive-been-blue/"],
+    [0,"blues","Neil Fernandes","Mary Street Shuffle","CC BY 4.0","https://freemusicarchive.org/music/neil-fernandes/single/mary-street-shuffle/"],
+    [0,"blues","Neil Fernandes","Slow Drift","CC BY 4.0","https://freemusicarchive.org/music/neil-fernandes/single/slow-drift/"],
+    [0,"blues","Neil Fernandes","The Bees Knees","CC BY 4.0","https://freemusicarchive.org/music/neil-fernandes/single/the-bees-knees/"],
+    [0,"blues","Neil Fernandes","The Slider","CC BY 4.0","https://freemusicarchive.org/music/neil-fernandes/single/the-slider/"],
+    [0,"jazz","HoliznaCC0","Bus Stop","CC0 1.0 Universal","https://freemusicarchive.org/music/holiznacc0/city-slacker/bus-stop/"],
+    [0,"jazz","HoliznaCC0","Day Trips","CC0 1.0 Universal","https://freemusicarchive.org/music/holiznacc0/city-slacker/day-trips/"],
+    [0,"jazz","HoliznaCC0","Hooptie With The Windows Down","CC0 1.0 Universal","https://freemusicarchive.org/music/holiznacc0/city-slacker/hooptie-with-the-windows-down/"],
+    [0,"jazz","HoliznaCC0","Sky Scrapers","CC0 1.0 Universal","https://freemusicarchive.org/music/holiznacc0/city-slacker/sky-scrapers/"],
+    [0,"jazz","Kevin MacLeod","Airport Lounge","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"jazz","Kevin MacLeod","Apero Hour","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"jazz","Kevin MacLeod","Backbay Lounge","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"jazz","Kevin MacLeod","Bossa Antigua","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"jazz","Kevin MacLeod","Cool Vibes","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"jazz","Kevin MacLeod","Covert Affair","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"jazz","Kevin MacLeod","Deuces","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"jazz","Kevin MacLeod","George Street Shuffle","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"jazz","Kevin MacLeod","Hard Boiled","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"jazz","Kevin MacLeod","Hep Cats","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"jazz","Kevin MacLeod","Jazz Brunch","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"jazz","Kevin MacLeod","Kool Kats","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"jazz","Kevin MacLeod","Lobby Time","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"jazz","Kevin MacLeod","Local Forecast","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"jazz","Kevin MacLeod","Mining by Moonlight","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"jazz","Kevin MacLeod","Night in Venice","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"jazz","Kevin MacLeod","On Hold for You","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"jazz","Kevin MacLeod","Past Sadness","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"jazz","Kevin MacLeod","Poppers and Prosecco","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"jazz","Kevin MacLeod","Samba Isobel","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"jazz","Kevin MacLeod","Smooth Lovin","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"jazz","Kevin MacLeod","Space Jazz","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"jazz","Kevin MacLeod","Spy Glass","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"jazz","Kevin MacLeod","Study And Relax","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"jazz","Kevin MacLeod","Ultralounge","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"jazz","Kevin MacLeod","Vibing Over Venus","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [0,"jazz","U.S. Army Blues","Barbara","Public Domain Mark 1.0","https://freemusicarchive.org/music/US_Army_Blues/Live_At_Blues_Alley/0_-_09_-_The_US_Army_Blues_-_Barbara/"],
+    [0,"jazz","U.S. Army Blues","Bayou Farewell","Public Domain Mark 1.0","https://freemusicarchive.org/music/US_Army_Blues/Live_At_Blues_Alley/0_-_07_-_The_US_Army_Blues_-_Bayou_Farewell/"],
+    [0,"jazz","U.S. Army Blues","BugaBlue","Public Domain Mark 1.0","https://freemusicarchive.org/music/US_Army_Blues/Live_At_Blues_Alley/0_-_10_-_The_US_Army_Blues_-_BugaBlue/"],
+    [0,"jazz","U.S. Army Blues","Dance Of The Stargazer","Public Domain Mark 1.0","https://freemusicarchive.org/music/US_Army_Blues/Live_At_Blues_Alley/0_-_03_-_The_US_Army_Blues_-_Dance_Of_The_Stargazer/"],
+    [0,"jazz","U.S. Army Blues","Kelli's Number","Public Domain Mark 1.0","https://freemusicarchive.org/music/US_Army_Blues/Live_At_Blues_Alley/0_-_08_-_The_US_Army_Blues_-_Kellis_Number/"],
+    [0,"jazz","U.S. Army Blues","Main Stem","Public Domain Mark 1.0","https://freemusicarchive.org/music/US_Army_Blues/Live_At_Blues_Alley/0_-_02_-_The_US_Army_Blues_-_Main_Stem/"],
+    [0,"jazz","U.S. Army Blues","Not On The Bus","Public Domain Mark 1.0","https://freemusicarchive.org/music/US_Army_Blues/Live_At_Blues_Alley/0_-_04_-_The_US_Army_Blues_-_Not_On_The_Bus/"],
+    [0,"jazz","U.S. Army Blues","Oginiland","Public Domain Mark 1.0","https://freemusicarchive.org/music/US_Army_Blues/Live_At_Blues_Alley/0_-_06_-_The_US_Army_Blues_-_Oginiland/"],
+    [0,"jazz","U.S. Army Blues","Stardust","Public Domain Mark 1.0","https://freemusicarchive.org/music/US_Army_Blues/Live_At_Blues_Alley/0_-_05_-_The_US_Army_Blues_-_Stardust/"],
+    [0,"jazz","U.S. Army Blues","Walk That Dog","Public Domain Mark 1.0","https://freemusicarchive.org/music/US_Army_Blues/Live_At_Blues_Alley/0_-_11_-_The_US_Army_Blues_-_Walk_That_Dog/"],
+    [1,"dub","Brazilian Dub System","Cerilanka","CC BY 4.0","https://archive.org/details/tranz011BrazilianDubSystem-JaneiroEp"],
+    [1,"dub","Brazilian Dub System","Freedom","CC BY 4.0","https://archive.org/details/tranz011BrazilianDubSystem-JaneiroEp"],
+    [1,"dub","Brazilian Dub System","Janeiro","CC BY 4.0","https://archive.org/details/tranz011BrazilianDubSystem-JaneiroEp"],
+    [1,"dub","Brazilian Dub System","Levada Bass","CC BY 4.0","https://archive.org/details/tranz011BrazilianDubSystem-JaneiroEp"],
+    [1,"dub","Brazilian Dub System","Longa Conquista","CC BY 4.0","https://archive.org/details/tranz011BrazilianDubSystem-JaneiroEp"],
+    [1,"dub","Planta de Asombro","Alabanzas DUB","CC BY-SA 3.0","https://archive.org/details/PlantaDeAsombroDUBvol1"],
+    [1,"dub","Planta de Asombro","Ayer soñe con un DUB","CC BY-SA 3.0","https://archive.org/details/PlantaDeAsombroDUBvol1"],
+    [1,"dub","Planta de Asombro","Dios de Israel DUB","CC BY-SA 3.0","https://archive.org/details/PlantaDeAsombroDUBvol1"],
+    [1,"dub","Planta de Asombro","Down Down DUB","CC BY-SA 3.0","https://archive.org/details/PlantaDeAsombroDUBvol1"],
+    [1,"dub","Planta de Asombro","En busca de un DUB","CC BY-SA 3.0","https://archive.org/details/PlantaDeAsombroDUBvol1"],
+    [1,"dub","Planta de Asombro","For Iver DUB","CC BY-SA 3.0","https://archive.org/details/PlantaDeAsombroDUBvol1"],
+    [1,"dub","Planta de Asombro","Hierba sagraDUB","CC BY-SA 3.0","https://archive.org/details/PlantaDeAsombroDUBvol1"],
+    [1,"dub","Planta de Asombro","Inna DUB fire","CC BY-SA 3.0","https://archive.org/details/PlantaDeAsombroDUBvol1"],
+    [1,"dub","Planta de Asombro","Madre tierra, padre sol","CC BY-SA 3.0","https://archive.org/details/PlantaDeAsombroDUBvol1"],
+    [1,"dub","Planta de Asombro","Mystic arabia DUB","CC BY-SA 3.0","https://archive.org/details/PlantaDeAsombroDUBvol1"],
+    [1,"dub","Planta de Asombro","No necesitan leyes solo DUB","CC BY-SA 3.0","https://archive.org/details/PlantaDeAsombroDUBvol1"],
+    [1,"dub","Planta de Asombro","Poder del DUB","CC BY-SA 3.0","https://archive.org/details/PlantaDeAsombroDUBvol1"],
+    [1,"dub","Planta de Asombro","Real","CC BY-SA 3.0","https://archive.org/details/PlantaDeAsombroDUBvol1"],
+    [1,"dub","Planta de Asombro","Rude boy DUB","CC BY-SA 3.0","https://archive.org/details/PlantaDeAsombroDUBvol1"],
+    [1,"dub","Planta de Asombro","Slow burnin kaya DUB","CC BY-SA 3.0","https://archive.org/details/PlantaDeAsombroDUBvol1"],
+    [1,"dub","Planta de Asombro","Sueño de Ethiopia DUB","CC BY-SA 3.0","https://archive.org/details/PlantaDeAsombroDUBvol1"],
+    [1,"dub","Planta de Asombro","Survive DUB Israel Vibration","CC BY-SA 3.0","https://archive.org/details/PlantaDeAsombroDUBvol1"],
+    [1,"dub","Planta de Asombro","Tiempo deteniDUB","CC BY-SA 3.0","https://archive.org/details/PlantaDeAsombroDUBvol1"],
+    [1,"dub","Planta de Asombro","Un dia irie DUB","CC BY-SA 3.0","https://archive.org/details/PlantaDeAsombroDUBvol1"],
+    [1,"dub","The Flykicks","Dub at First Sight","Public Domain (dedica PD su Internet Archive)","https://archive.org/details/krypto005"],
+    [1,"dub","The Flykicks","Dub in Rio","Public Domain (dedica PD su Internet Archive)","https://archive.org/details/krypto005"],
+    [1,"dub","The Flykicks","Fjardingen Dub","Public Domain (dedica PD su Internet Archive)","https://archive.org/details/krypto005"],
+    [1,"dub","The Flykicks","Granby Dub","Public Domain (dedica PD su Internet Archive)","https://archive.org/details/krypto005"],
+    [1,"dub","The Flykicks","Hall of Dub","Public Domain (dedica PD su Internet Archive)","https://archive.org/details/krypto005"],
+    [1,"dub","The Flykicks","Nya Tag Dub","Public Domain (dedica PD su Internet Archive)","https://archive.org/details/krypto005"],
+    [1,"dub","The Flykicks","Rio Variation","Public Domain (dedica PD su Internet Archive)","https://archive.org/details/krypto005"],
+    [1,"dub","Viaje a Zion","01 Viaje a Zion - Rayo de sol DUB","CC BY 3.0","https://archive.org/details/ViajeAZionDubInstrumentalVol.Ii"],
+    [1,"dub","Viaje a Zion","02 Viaje a Zion - UniDUB","CC BY 3.0","https://archive.org/details/ViajeAZionDubInstrumentalVol.Ii"],
+    [1,"dub","Viaje a Zion","03 Viaje a Zion - En tu vida pasaDUB","CC BY 3.0","https://archive.org/details/ViajeAZionDubInstrumentalVol.Ii"],
+    [1,"dub","Viaje a Zion","04 Viaje a Zion - On a dubby morning","CC BY 3.0","https://archive.org/details/ViajeAZionDubInstrumentalVol.Ii"],
+    [1,"dub","Viaje a Zion","05 Viaje a Zion - Mysti mooDUB","CC BY 3.0","https://archive.org/details/ViajeAZionDubInstrumentalVol.Ii"],
+    [1,"dub","Viaje a Zion","06 Viaje a Zion - Espíritu del DUB","CC BY 3.0","https://archive.org/details/ViajeAZionDubInstrumentalVol.Ii"],
+    [1,"dub","Viaje a Zion","07 Viaje a Zion - DUB numero siete","CC BY 3.0","https://archive.org/details/ViajeAZionDubInstrumentalVol.Ii"],
+    [1,"dub","Viaje a Zion","09 Viaje a Zion - Itinually ital DUB","CC BY 3.0","https://archive.org/details/ViajeAZionDubInstrumentalVol.Ii"],
+    [1,"dub","Viaje a Zion","10 Viaje a Zion - Kebra DUB","CC BY 3.0","https://archive.org/details/ViajeAZionDubInstrumentalVol.Ii"],
+    [1,"dub","Viaje a Zion","12 Viaje a Zion - Armagideon DUB","CC BY 3.0","https://archive.org/details/ViajeAZionDubInstrumentalVol.Ii"],
+    [1,"dub","Viaje a Zion","15 Viaje a Zion - Iyabinghi meditation in DUB","CC BY 3.0","https://archive.org/details/ViajeAZionDubInstrumentalVol.Ii"],
+    [1,"dub","Viaje a Zion","16 Viaje a Zion - Recuerdo Zion DUB","CC BY 3.0","https://archive.org/details/ViajeAZionDubInstrumentalVol.Ii"],
+    [1,"dub","Viaje a Zion","17 Viaje a Zion - Invasores DUB","CC BY 3.0","https://archive.org/details/ViajeAZionDubInstrumentalVol.Ii"],
+    [1,"dub","Viaje a Zion","18 Viaje a Zion - Camino de un eco DUB","CC BY 3.0","https://archive.org/details/ViajeAZionDubInstrumentalVol.Ii"],
+    [1,"dub","Viaje a Zion","19 Viaje a Zion - Kayaman skanking DUB","CC BY 3.0","https://archive.org/details/ViajeAZionDubInstrumentalVol.Ii"],
+    [1,"dub","Viaje a Zion","Que gire el DUB","CC BY 3.0","https://archive.org/details/ViajeAZionDubInstrumentalVol.Ii"],
+    [1,"dub","Viaje a Zion","Real","CC BY 3.0","https://archive.org/details/ViajeAZionDubInstrumentalVol.Ii"],
+    [1,"funk","HoliznaCC0","Breath","CC0 1.0 Universal","https://freemusicarchive.org/music/holiznacc0/bassic/breath-1/"],
+    [1,"funk","HoliznaCC0","Eat.mp3","CC0 1.0 Universal","https://freemusicarchive.org/music/holiznacc0/bassic/eatmp3/"],
+    [1,"funk","HoliznaCC0","Make Funk","CC0 1.0 Universal","https://freemusicarchive.org/music/holiznacc0/bassic/make-funk/"],
+    [1,"funk","HoliznaCC0","Make Love","CC0 1.0 Universal","https://freemusicarchive.org/music/holiznacc0/bassic/make-love/"],
+    [1,"funk","HoliznaCC0","Make Money","CC0 1.0 Universal","https://freemusicarchive.org/music/holiznacc0/bassic/make-money/"],
+    [1,"funk","HoliznaCC0","Unwind","CC0 1.0 Universal","https://freemusicarchive.org/music/holiznacc0/kick-it-laid-back-hiphop/unwind/"],
+    [1,"funk","Jesse Spillane","A Dark Cloud Over a Disco","CC BY 4.0","https://freemusicarchive.org/music/Jesse_Spillane/the-meeting-place/a-dark-cloud-over-a-disco/"],
+    [1,"funk","Jesse Spillane","Asymptomatic Vibes","CC BY 4.0","https://freemusicarchive.org/music/Jesse_Spillane/the-big-idea-machine/asymptomatic-vibes/"],
+    [1,"funk","Jesse Spillane","Cyborg at the Bar","CC BY 4.0","https://freemusicarchive.org/music/Jesse_Spillane/the-meeting-place/cyborg-at-the-bar/"],
+    [1,"funk","Jesse Spillane","Highway Time","CC BY 4.0","https://freemusicarchive.org/music/Jesse_Spillane/the-meeting-place/highway-time/"],
+    [1,"funk","Jesse Spillane","Let's Get Ready To Crumble","CC BY 4.0","https://freemusicarchive.org/music/Jesse_Spillane/the-meeting-place/lets-get-ready-to-crumble/"],
+    [1,"funk","Jesse Spillane","Mint Preserves","CC BY 4.0","https://freemusicarchive.org/music/Jesse_Spillane/the-meeting-place/mint-preserves/"],
+    [1,"funk","Jesse Spillane","My Entrance Music","CC BY 4.0","https://freemusicarchive.org/music/Jesse_Spillane/the-big-idea-machine/my-entrance-music/"],
+    [1,"funk","Jesse Spillane","Setting the Pace","CC BY 4.0","https://freemusicarchive.org/music/Jesse_Spillane/the-meeting-place/setting-the-pace/"],
+    [1,"funk","Jesse Spillane","Twenty Five Questions","CC BY 4.0","https://freemusicarchive.org/music/Jesse_Spillane/the-big-idea-machine/twenty-five-questions/"],
+    [1,"funk","John Bartmann","Bad Sexy Dad Vibes","CC0 1.0 Universal","https://freemusicarchive.org/music/John_Bartmann/sounds-like-a-dad-band/bad-sexy-dad-vibes/"],
+    [1,"funk","John Bartmann","Disturbing Odor","CC0 1.0 Universal","https://freemusicarchive.org/music/John_Bartmann/sounds-like-a-dad-band/disturbing-odor/"],
+    [1,"funk","John Bartmann","Fatherly Funkitude","CC0 1.0 Universal","https://freemusicarchive.org/music/John_Bartmann/sounds-like-a-dad-band/fatherly-funkitude/"],
+    [1,"funk","John Bartmann","Four Grown Men In A Garage","CC0 1.0 Universal","https://freemusicarchive.org/music/John_Bartmann/sounds-like-a-dad-band/four-grown-men-in-a-garage/"],
+    [1,"funk","John Bartmann","Groovy Dadness","CC0 1.0 Universal","https://freemusicarchive.org/music/John_Bartmann/sounds-like-a-dad-band/groovy-dadness/"],
+    [1,"funk","John Bartmann","In A Man Cave","CC0 1.0 Universal","https://freemusicarchive.org/music/John_Bartmann/sounds-like-a-dad-band/in-a-man-cave/"],
+    [1,"funk","John Bartmann","Let's Hit The Bar Fridge","CC0 1.0 Universal","https://freemusicarchive.org/music/John_Bartmann/sounds-like-a-dad-band/lets-hit-the-bar-fridge/"],
+    [1,"funk","John Bartmann","Sad Dad","CC0 1.0 Universal","https://freemusicarchive.org/music/John_Bartmann/sounds-like-a-dad-band/sad-dad/"],
+    [1,"funk","John Bartmann","Uncle Funkster","CC0 1.0 Universal","https://freemusicarchive.org/music/John_Bartmann/sounds-like-a-dad-band/uncle-funkster/"],
+    [1,"funk","John Bartmann","Weekend Cowboys","CC0 1.0 Universal","https://freemusicarchive.org/music/John_Bartmann/sounds-like-a-dad-band/weekend-cowboys/"],
+    [1,"funk","Kevin MacLeod","Aces High","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [1,"funk","Kevin MacLeod","C-Funk","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [1,"funk","Kevin MacLeod","Celebration","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [1,"funk","Kevin MacLeod","District Four","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [1,"funk","Kevin MacLeod","Enter the Party","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [1,"funk","Kevin MacLeod","Flutey Funk","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [1,"funk","Kevin MacLeod","Fork and Spoon","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [1,"funk","Kevin MacLeod","Funkorama","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [1,"funk","Kevin MacLeod","Funky Boxstep","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [1,"funk","Kevin MacLeod","Funky Chunk","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [1,"funk","Kevin MacLeod","Funky One","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [1,"funk","Kevin MacLeod","Got Funk","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [1,"funk","Kevin MacLeod","Just Nasty","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [1,"funk","Kevin MacLeod","Loopster","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [1,"funk","Kevin MacLeod","Miami Viceroy","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [1,"funk","Kevin MacLeod","Organic Grunge","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [1,"funk","Kevin MacLeod","Protofunk","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [1,"funk","Kevin MacLeod","RetroFuture Dirty","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [1,"funk","Kevin MacLeod","Shaving Mirror","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [1,"funk","Kevin MacLeod","Style Funk","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [1,"funk","Kevin MacLeod","Your Call","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [1,"funk","Kevin MacLeod","ZigZag","CC BY 4.0","https://incompetech.com/music/royalty-free/music.html"],
+    [1,"funk","Kirk Osamayo","A Window","CC BY 4.0","https://freemusicarchive.org/music/kirk-osamayo/purple-season-3/a-window/"],
+    [1,"funk","Kirk Osamayo","City Lights Shine Down","CC BY 4.0","https://freemusicarchive.org/music/kirk-osamayo/purple-season-3/city-lights-shine-down/"],
+    [1,"funk","Kirk Osamayo","Finally Here","CC BY 4.0","https://freemusicarchive.org/music/kirk-osamayo/purple-season-3/finally-here/"],
+    [1,"funk","Kirk Osamayo","Floating Away","CC BY 4.0","https://freemusicarchive.org/music/kirk-osamayo/purple-season-3/floating-away/"],
+    [1,"funk","Kirk Osamayo","How It Goes","CC BY 4.0","https://freemusicarchive.org/music/kirk-osamayo/purple-season-3/how-it-goes/"],
+    [1,"funk","Kirk Osamayo","Interesting Story","CC BY 4.0","https://freemusicarchive.org/music/kirk-osamayo/purple-season-3/interesting-story/"],
+    [1,"funk","Kirk Osamayo","Miami","CC BY 4.0","https://freemusicarchive.org/music/kirk-osamayo/purple-season-3/miami/"],
+    [1,"funk","Kirk Osamayo","Sanctuary","CC BY 4.0","https://freemusicarchive.org/music/kirk-osamayo/purple-season-3/sanctuary/"],
+    [1,"funk","Kirk Osamayo","Star Field","CC BY 4.0","https://freemusicarchive.org/music/kirk-osamayo/purple-season-3/star-field/"],
+    [1,"funk","Kirk Osamayo","Turning The Page","CC BY 4.0","https://freemusicarchive.org/music/kirk-osamayo/purple-season-3/turning-the-page/"],
+    [1,"funk","Kirk Osamayo","Upkeep","CC BY 4.0","https://freemusicarchive.org/music/kirk-osamayo/purple-season-3/upkeep/"],
+    [1,"funk","Kirk Osamayo","Waves Of The Earth","CC BY 4.0","https://freemusicarchive.org/music/kirk-osamayo/purple-season-3/waves-of-the-earth/"],
+    [1,"reggae-strumentale","Audionautix (Jason Shaw)","Rhastafarian","CC BY 4.0","https://audionautix.com/"],
+    [1,"reggae-strumentale","Awe Plant","The Visions (instrumental)","CC BY-SA 4.0","https://archive.org/details/aweplantinstru"],
+    [1,"reggae-strumentale","Juanitos","Brasilian Reggae","CC BY-SA 2.0","https://archive.org/details/Soul_Africa-6615"],
+    [1,"reggae-strumentale","Juanitos","Cool Reggae Party","CC BY-SA 2.0","https://archive.org/details/Soul_Africa-6615"],
+    [1,"reggae-strumentale","Juanitos","El Ritmo","CC BY-SA 2.0","https://archive.org/details/Soul_Africa-6615"],
+    [1,"reggae-strumentale","Juanitos","The Smoking Sound","CC BY-SA 2.0","https://archive.org/details/Soul_Africa-6615"],
+    [1,"reggae-strumentale","Kevin MacLeod","Dub Eastern","CC BY 4.0","https://incompetech.com/music/royalty-free/full_list.html"],
+    [1,"reggae-strumentale","Kevin MacLeod","Dub Feral","CC BY 4.0","https://incompetech.com/music/royalty-free/full_list.html"],
+    [1,"reggae-strumentale","Kevin MacLeod","Easy Jam","CC BY 4.0","https://incompetech.com/music/royalty-free/full_list.html"],
+    [1,"reggae-strumentale","Kevin MacLeod","Firmament","CC BY 4.0","https://incompetech.com/music/royalty-free/full_list.html"],
+    [1,"reggae-strumentale","Kevin MacLeod","Maccary Bay","CC BY 4.0","https://incompetech.com/music/royalty-free/full_list.html"],
+    [1,"reggae-strumentale","Kevin MacLeod","Tea Roots","CC BY 4.0","https://incompetech.com/music/royalty-free/full_list.html"],
+    [1,"reggae-strumentale","Kevin MacLeod","Yallahs","CC BY 4.0","https://incompetech.com/music/royalty-free/full_list.html"],
+    [1,"reggae-strumentale","La Plana Tropikal Productions","DIGITAL RIDDIM","CC BY-SA 3.0","https://archive.org/details/canelafinariddims"],
+    [1,"reggae-strumentale","La Plana Tropikal Productions","DIME QUIEN RIDDIM","CC BY-SA 3.0","https://archive.org/details/canelafinariddims"],
+    [1,"reggae-strumentale","La Plana Tropikal Productions","FUMANDO RIDDIM","CC BY-SA 3.0","https://archive.org/details/canelafinariddims"],
+    [1,"reggae-strumentale","La Plana Tropikal Productions","LADRONES RIDDIM","CC BY-SA 3.0","https://archive.org/details/canelafinariddims"],
+    [1,"reggae-strumentale","La Plana Tropikal Productions","MEDITERRANEO RIDDIM","CC BY-SA 3.0","https://archive.org/details/canelafinariddims"],
+    [1,"reggae-strumentale","La Plana Tropikal Productions","RAGAMUFFIN GIRL RIDDIM","CC BY-SA 3.0","https://archive.org/details/canelafinariddims"],
+    [1,"reggae-strumentale","La Plana Tropikal Productions","REINA DEL BAILE RIDDIM","CC BY-SA 3.0","https://archive.org/details/canelafinariddims"],
+    [1,"reggae-strumentale","La Plana Tropikal Productions","RESPETO RIDDIM","CC BY-SA 3.0","https://archive.org/details/canelafinariddims"],
+    [1,"reggae-strumentale","La Plana Tropikal Productions","SIENTELA RIDDIM","CC BY-SA 3.0","https://archive.org/details/canelafinariddims"],
+    [1,"reggae-strumentale","La Plana Tropikal Productions","TREMENDO RUBADUB RIDDIM","CC BY-SA 3.0","https://archive.org/details/canelafinariddims"],
+    [1,"reggae-strumentale","La Plana Tropikal Productions","VOLVERTE A VER RIDDIM","CC BY-SA 3.0","https://archive.org/details/canelafinariddims"],
+    [1,"reggae-strumentale","Megatruh Soundsystem","Purwakala Riddim","CC BY-SA 4.0","https://archive.org/details/dr-029"],
+    [1,"reggae-strumentale","Nueve Millas","Abbat","Public Domain (dedica PD su Internet Archive)","https://archive.org/details/Nueve_Millas_reggae_instrumental"],
+    [1,"reggae-strumentale","Nueve Millas","Ayer soñé con Rastafari","Public Domain (dedica PD su Internet Archive)","https://archive.org/details/Nueve_Millas_reggae_instrumental"],
+    [1,"reggae-strumentale","Nueve Millas","Conciencia instrumental","Public Domain (dedica PD su Internet Archive)","https://archive.org/details/Nueve_Millas_reggae_instrumental"],
+    [1,"reggae-strumentale","Nueve Millas","El dolor no pasará instrumental","Public Domain (dedica PD su Internet Archive)","https://archive.org/details/Nueve_Millas_reggae_instrumental"],
+    [1,"reggae-strumentale","Nueve Millas","El secreto del roots instrumental","Public Domain (dedica PD su Internet Archive)","https://archive.org/details/Nueve_Millas_reggae_instrumental"],
+    [1,"reggae-strumentale","Nueve Millas","Estoy sobreviviendo instrumental","Public Domain (dedica PD su Internet Archive)","https://archive.org/details/Nueve_Millas_reggae_instrumental"],
+    [1,"reggae-strumentale","Nueve Millas","Finding the place instrumental","Public Domain (dedica PD su Internet Archive)","https://archive.org/details/Nueve_Millas_reggae_instrumental"],
+    [1,"reggae-strumentale","Nueve Millas","Gladiador instrumental","Public Domain (dedica PD su Internet Archive)","https://archive.org/details/Nueve_Millas_reggae_instrumental"],
+    [1,"reggae-strumentale","Nueve Millas","Gracias y alabanzas instrumental","Public Domain (dedica PD su Internet Archive)","https://archive.org/details/Nueve_Millas_reggae_instrumental"],
+    [1,"reggae-strumentale","Nueve Millas","La tempestad instrumental","Public Domain (dedica PD su Internet Archive)","https://archive.org/details/Nueve_Millas_reggae_instrumental"],
+    [1,"reggae-strumentale","Nueve Millas","Poder natural instrumental","Public Domain (dedica PD su Internet Archive)","https://archive.org/details/Nueve_Millas_reggae_instrumental"],
+    [1,"reggae-strumentale","Nueve Millas","Regrezion instrumental","Public Domain (dedica PD su Internet Archive)","https://archive.org/details/Nueve_Millas_reggae_instrumental"],
+    [1,"reggae-strumentale","Nueve Millas","Tu lugar esta aca instrumental","Public Domain (dedica PD su Internet Archive)","https://archive.org/details/Nueve_Millas_reggae_instrumental"],
+    [1,"reggae-strumentale","Nueve Millas","Voy a ti instrumental","Public Domain (dedica PD su Internet Archive)","https://archive.org/details/Nueve_Millas_reggae_instrumental"],
+    [1,"reggae-strumentale","sunsonjonobo","Bum Kabum Ka Reggaetonne","Public Domain (dedica PD su Internet Archive)","https://archive.org/details/mindcrack_beatpack_001"],
+    [1,"reggae-strumentale","sunsonjonobo","Dancehall Set Sail Riddim","Public Domain (dedica PD su Internet Archive)","https://archive.org/details/mindcrack_beatpack_001"],
+    [1,"reggae-strumentale","sunsonjonobo","Dancehall Simplicity","Public Domain (dedica PD su Internet Archive)","https://archive.org/details/mindcrack_beatpack_001"],
+    [1,"reggae-strumentale","sunsonjonobo","Dijital Jammin Dancehall","Public Domain (dedica PD su Internet Archive)","https://archive.org/details/mindcrack_beatpack_001"],
+    [1,"reggae-strumentale","sunsonjonobo","Reggaeneration Unlimited Mix","Public Domain (dedica PD su Internet Archive)","https://archive.org/details/mindcrack_beatpack_001"],
+    [1,"reggae-strumentale","sunsonjonobo","Reggaeton Aus Der Regenbogentonne","Public Domain (dedica PD su Internet Archive)","https://archive.org/details/mindcrack_beatpack_001"],
+    [1,"reggae-strumentale","sunsonjonobo","Schmalzhall Dancehall","Public Domain (dedica PD su Internet Archive)","https://archive.org/details/mindcrack_beatpack_001"],
+    [2,"classica","Felted Classics (Claude Debussy)","Arabesque No. 1 (Debussy)","CC BY 3.0","https://www.jamendo.com/track/2327357"],
+    [2,"classica","Felted Classics (Claude Debussy)","Clair de Lune (Debussy)","CC BY 3.0","https://www.jamendo.com/track/2327359"],
+    [2,"classica","John Harrison / Wichita State University Chamber Players (Antonio Vivaldi)","The Four Seasons - Autumn RV 293 - I. Allegro","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_3_Autumn_mvt_1_Allegro_-_John_Harrison_violin.oga"],
+    [2,"classica","John Harrison / Wichita State University Chamber Players (Antonio Vivaldi)","The Four Seasons - Autumn RV 293 - II. Adagio molto","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_3_Autumn_mvt_2_Adagio_molto_-_John_Harrison_violin.oga"],
+    [2,"classica","John Harrison / Wichita State University Chamber Players (Antonio Vivaldi)","The Four Seasons - Autumn RV 293 - III. Allegro","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_3_Autumn_mvt_3_Allegro_-_John_Harrison_violin.oga"],
+    [2,"classica","John Harrison / Wichita State University Chamber Players (Antonio Vivaldi)","The Four Seasons - Spring RV 269 - I. Allegro","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_1_Spring_mvt_1_Allegro_-_John_Harrison_violin.oga"],
+    [2,"classica","John Harrison / Wichita State University Chamber Players (Antonio Vivaldi)","The Four Seasons - Spring RV 269 - II. Largo","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_1_Spring_mvt_2_Largo_-_John_Harrison_violin.oga"],
+    [2,"classica","John Harrison / Wichita State University Chamber Players (Antonio Vivaldi)","The Four Seasons - Spring RV 269 - III. Allegro","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_1_Spring_mvt_3_Allegro_-_John_Harrison_violin.oga"],
+    [2,"classica","John Harrison / Wichita State University Chamber Players (Antonio Vivaldi)","The Four Seasons - Summer RV 315 - I. Allegro non molto","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_2_Summer_mvt_1_Allegro_non_molto_-_John_Harrison_violin.oga"],
+    [2,"classica","John Harrison / Wichita State University Chamber Players (Antonio Vivaldi)","The Four Seasons - Summer RV 315 - II. Adagio","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_2_Summer_mvt_2_Adagio_-_John_Harrison_violin.oga"],
+    [2,"classica","John Harrison / Wichita State University Chamber Players (Antonio Vivaldi)","The Four Seasons - Summer RV 315 - III. Presto","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_2_Summer_mvt_3_Presto_-_John_Harrison_violin.oga"],
+    [2,"classica","John Harrison / Wichita State University Chamber Players (Antonio Vivaldi)","The Four Seasons - Winter RV 297 - I. Allegro non molto","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_4_Winter_mvt_1_Allegro_non_molto_-_John_Harrison_violin.oga"],
+    [2,"classica","John Harrison / Wichita State University Chamber Players (Antonio Vivaldi)","The Four Seasons - Winter RV 297 - II. Largo","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:11_-_Vivaldi_Winter_mvt_2_Largo_-_John_Harrison_violin.ogg"],
+    [2,"classica","John Harrison / Wichita State University Chamber Players (Antonio Vivaldi)","The Four Seasons - Winter RV 297 - III. Allegro","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:12_-_Vivaldi_Winter_mvt_3_Allegro_-_John_Harrison_violin.ogg"],
+    [2,"classica","Kimiko Ishizaka (J.S. Bach)","Goldberg Variations BWV 988 - Aria","CC0 1.0","https://archive.org/details/OpenGoldbergVariations"],
+    [2,"classica","Kimiko Ishizaka (J.S. Bach)","Goldberg Variations BWV 988 - Variatio 1 a 1 Clav.","CC0 1.0","https://archive.org/details/OpenGoldbergVariations"],
+    [2,"classica","Kimiko Ishizaka (J.S. Bach)","Goldberg Variations BWV 988 - Variatio 13 a 2 Clav.","CC0 1.0","https://archive.org/details/OpenGoldbergVariations"],
+    [2,"classica","Kimiko Ishizaka (J.S. Bach)","Goldberg Variations BWV 988 - Variatio 3 a 1 Clav. Canone all Unisuono","CC0 1.0","https://archive.org/details/OpenGoldbergVariations"],
+    [2,"classica","Kimiko Ishizaka (J.S. Bach)","Goldberg Variations BWV 988 - Variatio 7 a 1 ovvero 2 Clav.","CC0 1.0","https://archive.org/details/OpenGoldbergVariations"],
+    [2,"classica","Musopen (Alexander Borodin)","In the Steppes of Central Asia","Public Domain Mark 1.0 (Musopen public domain)","https://archive.org/details/MusopenCollectionAsFlac"],
+    [2,"classica","Musopen (Bedrich Smetana)","Ma Vlast - Vltava","Public Domain Mark 1.0 (Musopen public domain)","https://archive.org/details/MusopenCollectionAsFlac"],
+    [2,"classica","Musopen (Edvard Grieg)","Peer Gynt Suite No. 1 Op. 46 - Aases Death","Public Domain Mark 1.0 (Musopen public domain)","https://archive.org/details/MusopenCollectionAsFlac"],
+    [2,"classica","Musopen (Edvard Grieg)","Peer Gynt Suite No. 1 Op. 46 - Anitras Dance","Public Domain Mark 1.0 (Musopen public domain)","https://archive.org/details/MusopenCollectionAsFlac"],
+    [2,"classica","Musopen (Edvard Grieg)","Peer Gynt Suite No. 1 Op. 46 - In the Hall of the Mountain King","Public Domain Mark 1.0 (Musopen public domain)","https://archive.org/details/MusopenCollectionAsFlac"],
+    [2,"classica","Musopen (Edvard Grieg)","Peer Gynt Suite No. 1 Op. 46 - Morning","Public Domain Mark 1.0 (Musopen public domain)","https://archive.org/details/MusopenCollectionAsFlac"],
+    [2,"classica","Musopen (Felix Mendelssohn)","Hebrides Overture (Fingals Cave)","Public Domain Mark 1.0 (Musopen public domain)","https://archive.org/details/MusopenCollectionAsFlac"],
+    [2,"classica","Musopen (Frederic Chopin)","Chopin - Ballade no. 1 - Op. 23","CC0 1.0","https://archive.org/details/musopen-chopin"],
+    [2,"classica","Musopen (Frederic Chopin)","Chopin - Fantasie Impromptu Op. 66","CC0 1.0","https://archive.org/details/musopen-chopin"],
+    [2,"classica","Musopen (Frederic Chopin)","Chopin - Grande Valse Brilliante Op.18 In E flat major","CC0 1.0","https://archive.org/details/musopen-chopin"],
+    [2,"classica","Musopen (Frederic Chopin)","Chopin - Nocturne B. 49 in C sharp minor 'Lento con gran espressione' (1)","CC0 1.0","https://archive.org/details/musopen-chopin"],
+    [2,"classica","Musopen (Frederic Chopin)","Chopin - Nocturne Op. 27 no. 1 in C sharp minor","CC0 1.0","https://archive.org/details/musopen-chopin"],
+    [2,"classica","Musopen (Frederic Chopin)","Chopin - Nocturne Op. 9 no. 2 in E flat major","CC0 1.0","https://archive.org/details/musopen-chopin"],
+    [2,"classica","Musopen (Frederic Chopin)","Chopin - Prelude Op. 28 no. 15","CC0 1.0","https://archive.org/details/musopen-chopin"],
+    [2,"classica","Musopen (Frederic Chopin)","Chopin - Waltz Op. 64 no. 2 in C sharp minor","CC0 1.0","https://archive.org/details/musopen-chopin"],
+    [2,"classica","Musopen (Frederic Chopin)","Chopin - Waltz Op. 69 no. 1 in A flat major","CC0 1.0","https://archive.org/details/musopen-chopin"],
+    [2,"classica","Musopen (Ludwig van Beethoven)","Coriolan Overture","Public Domain Mark 1.0 (Musopen public domain)","https://archive.org/details/MusopenCollectionAsFlac"],
+    [2,"classica","Musopen (Ludwig van Beethoven)","Egmont Overture Op. 84","Public Domain Mark 1.0 (Musopen public domain)","https://archive.org/details/MusopenCollectionAsFlac"],
+    [2,"classica","Musopen (Ludwig van Beethoven)","String Quartet Op. 18 No. 6 - II. Adagio","Public Domain Mark 1.0 (Musopen public domain)","https://archive.org/details/MusopenCollectionAsFlac"],
+    [2,"classica","Musopen (Ludwig van Beethoven)","Symphony No. 3 Eroica Op. 55 - III. Scherzo","Public Domain Mark 1.0 (Musopen public domain)","https://archive.org/details/MusopenCollectionAsFlac"],
+    [2,"classica","Musopen (Wolfgang Amadeus Mozart)","Symphony No. 40 K. 550 - I. Molto Allegro","Public Domain Mark 1.0 (Musopen public domain)","https://archive.org/details/MusopenCollectionAsFlac"],
+    [2,"classica","Musopen (Wolfgang Amadeus Mozart)","Symphony No. 40 K. 550 - II. Andante","Public Domain Mark 1.0 (Musopen public domain)","https://archive.org/details/MusopenCollectionAsFlac"],
+    [2,"classica","Musopen (Wolfgang Amadeus Mozart)","Symphony No. 40 K. 550 - III. Menuetto","Public Domain Mark 1.0 (Musopen public domain)","https://archive.org/details/MusopenCollectionAsFlac"],
+    [2,"classica","Musopen (Wolfgang Amadeus Mozart)","Symphony No. 40 K. 550 - IV. Allegro Assai","Public Domain Mark 1.0 (Musopen public domain)","https://archive.org/details/MusopenCollectionAsFlac"],
+    [2,"classica","Musopen (Wolfgang Amadeus Mozart)","The Magic Flute - Overture","Public Domain Mark 1.0 (Musopen public domain)","https://archive.org/details/MusopenCollectionAsFlac"],
+    [2,"classica","Musopen (Wolfgang Amadeus Mozart)","The Marriage of Figaro - Overture","Public Domain Mark 1.0 (Musopen public domain)","https://archive.org/details/MusopenCollectionAsFlac"],
+    [2,"giapponese","AERØHEAD","Path Of The Fireflies","CC BY-SA 3.0","https://www.free-stock-music.com/aerohead-path-of-the-fireflies.html"],
+    [2,"giapponese","Andreas Verhamme","tokyo (Andreas Verhamme)","CC BY-SA 3.0","https://www.jamendo.com/track/454787"],
+    [2,"giapponese","Arthur Vyncke","Welcome To Okinawa","CC BY-SA 3.0","https://www.free-stock-music.com/arthur-vyncke-welcome-to-okinawa.html"],
+    [2,"giapponese","CHASMA","Samurai (CHASMA)","CC BY 3.0","https://www.jamendo.com/track/1371455"],
+    [2,"giapponese","Crise2nerf","16 - Koto Beat","CC BY-SA 3.0","https://www.jamendo.com/track/1293904"],
+    [2,"giapponese","FSM Team","Asia","CC BY 4.0","https://www.free-stock-music.com/fsm-team-asia.html"],
+    [2,"giapponese","FSM Team & ESCP","Tokyo","CC BY 4.0","https://www.free-stock-music.com/fsm-team-escp-tokyo.html"],
+    [2,"giapponese","Juozapas","Sakura (Juozapas)","CC BY-SA 3.0","https://www.jamendo.com/track/992547"],
+    [2,"giapponese","Kevin MacLeod","Eastern Thought","CC BY 4.0","https://incompetech.com/music/royalty-free/"],
+    [2,"giapponese","Kevin MacLeod","Finding Movement","CC BY 4.0","https://incompetech.com/music/royalty-free/"],
+    [2,"giapponese","Kevin MacLeod","Senbazuru","CC BY 4.0","https://incompetech.com/music/royalty-free/"],
+    [2,"giapponese","LeiKo","Taiko-Rimshot","CC BY-SA 3.0","https://www.jamendo.com/track/546811"],
+    [2,"giapponese","Makai Symphony","Ikusa","CC BY-SA 3.0","https://www.free-stock-music.com/makai-symphony-ikusa.html"],
+    [2,"giapponese","PhOniAndFlOrE","JAPAN TRIBUTE","CC BY-SA 3.0","https://www.jamendo.com/track/747015"],
+    [2,"giapponese","Pyrosion","Sun Rise","CC BY-SA 3.0","https://www.free-stock-music.com/pyrosion-sun-rise.html"],
+    [2,"giapponese","Roa Music","Haru","CC BY 3.0","https://www.free-stock-music.com/roa-music-haru.html"],
+    [2,"giapponese","Roa Music","Sakura 2020","CC BY 3.0","https://www.free-stock-music.com/roa-music-sakura-2020.html"],
+    [2,"giapponese","Roa Music","Sakura Breeze","CC BY 3.0","https://www.free-stock-music.com/roa-music-sakura-breeze.html"],
+    [2,"giapponese","RutgerMuller","Japan Koto Improv Amateur Session 3","CC0 1.0","https://freesound.org/people/RutgerMuller/sounds/365242"],
+    [2,"giapponese","RutgerMuller","Japan Koto My Amateur Improv Session 1","CC0 1.0","https://freesound.org/people/RutgerMuller/sounds/364807"],
+    [2,"giapponese","RutgerMuller","Japan Shamisen Amateur Improv","CC0 1.0","https://freesound.org/people/RutgerMuller/sounds/365262"],
+    [2,"giapponese","RutgerMuller","Japan Taishogoto Amateur Improvisation","CC0 1.0","https://freesound.org/people/RutgerMuller/sounds/365261"],
+    [2,"giapponese","Scandinavianz","Timeout","CC BY 3.0","https://www.free-stock-music.com/scandinavianz-timeout.html"],
+    [2,"giapponese","Transformation","Koto (Transformation)","CC BY-SA 3.0","https://www.jamendo.com/track/577739"],
+    [2,"giapponese","XOs","Raga1","CC BY-SA 3.0","https://www.jamendo.com/track/878156"],
+    [2,"giapponese","Yakov Golman","Japan (Yakov Golman)","CC BY 3.0","https://www.jamendo.com/track/1559886"],
+    [2,"giapponese","echo 6","Sakuras","CC BY-SA 2.0","https://www.jamendo.com/track/591592"],
+    [2,"giapponese","gonzooka","Shakuhachi flute play","CC0 1.0","https://freesound.org/people/gonzooka/sounds/486487"],
+    [2,"giapponese","jobro","Taiko drums","CC BY 3.0","https://freesound.org/people/jobro/sounds/112248"],
+    [2,"giapponese","kyles","Taiko drummers short performance","CC0 1.0","https://freesound.org/people/kyles/sounds/629930"],
+    [2,"giapponese","t-man95","Oriental flute","CC0 1.0","https://freesound.org/people/t-man95/sounds/553217"],
+    [2,"giapponese","t-man95","oriental mandolin","CC0 1.0","https://freesound.org/people/t-man95/sounds/553216"],
+    [2,"giapponese","zacate","The Koto","CC0 1.0","https://freesound.org/people/zacate/sounds/714936"],
+    [3,"drum-and-bass","1000 Handz","Abundance","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-electronicgaming-instrumentals/abundance/"],
+    [3,"drum-and-bass","1000 Handz","Long Distance","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-drum-bass-instrumentals/long-distance-1/"],
+    [3,"drum-and-bass","1000 Handz","Torque","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-gran-turismo-ep/torque/"],
+    [3,"drum-and-bass","Aldous Ichnite","Dissonant Wholeness","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/aldous-ichnite/fragile-equipment/dissonant-wholeness/"],
+    [3,"drum-and-bass","Aldous Ichnite","Fragile Equipment","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/aldous-ichnite/fragile-equipment/fragile-equipment/"],
+    [3,"drum-and-bass","Aldous Ichnite","Tapestry of Scratches","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/aldous-ichnite/fragile-equipment/tapestry-of-scratches/"],
+    [3,"drum-and-bass","Amarent","Some Bass & Drums","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/amarent/free-electronic-music/some-bass-drums/"],
+    [3,"drum-and-bass","Anthem of Rain","Trying (Instrumental)","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/anthem-of-rain/freedom/trying-instrumental/"],
+    [3,"drum-and-bass","Blastculture","Joris VS Shahbaz","http://creativecommons.org/licenses/by-sa/3.0/","https://archive.org/details/DLR090"],
+    [3,"drum-and-bass","Blastculture","Move Your Head","http://creativecommons.org/licenses/by-sa/3.0/","https://archive.org/details/DLR090"],
+    [3,"drum-and-bass","FaNv","DaMaGe!!!","http://creativecommons.org/licenses/by/2.5/it/","https://archive.org/details/SOSLP026"],
+    [3,"drum-and-bass","FaNv","dangerous dub","http://creativecommons.org/licenses/by/2.5/it/","https://archive.org/details/SOSLP026"],
+    [3,"drum-and-bass","FaNv","out the door","http://creativecommons.org/licenses/by/2.5/it/","https://archive.org/details/SOSLP026"],
+    [3,"drum-and-bass","Fature","Salamander","http://creativecommons.org/licenses/by/3.0/","https://archive.org/details/TheGatheringEp"],
+    [3,"drum-and-bass","Fature","The Rat","http://creativecommons.org/licenses/by/3.0/","https://archive.org/details/TheGatheringEp"],
+    [3,"drum-and-bass","J. Digital","Unit Delta Plus","http://creativecommons.org/licenses/by-sa/3.0/us/","https://archive.org/details/dbmpcms001StuckBehindTheSoftware"],
+    [3,"drum-and-bass","Jean Toba","le train sur du velours","https://creativecommons.org/licenses/by-sa/4.0/","https://freemusicarchive.org/music/jean-toba/n-e-es-du-sommeil-1/le-train-sur-du-velours/"],
+    [3,"drum-and-bass","Lodestar","Message to Peel","http://creativecommons.org/licenses/by-sa/2.0/","https://archive.org/details/avxmp3_002_spectrum_ep"],
+    [3,"drum-and-bass","Lodestar","Sometimes it's Starry Eyes","http://creativecommons.org/licenses/by-sa/2.0/","https://archive.org/details/avxmp3_002_spectrum_ep"],
+    [3,"drum-and-bass","Lodestar","Tourist Trappin'","http://creativecommons.org/licenses/by-sa/2.0/","https://archive.org/details/avxmp3_002_spectrum_ep"],
+    [3,"drum-and-bass","Mid-Air Machine","The Disgraced Shrine","https://creativecommons.org/licenses/by-sa/4.0/","https://freemusicarchive.org/music/Ask%20Again/transition-hybrid-music-1/the-disgraced-shrine/"],
+    [3,"drum-and-bass","Psychadelik Pedestrian","Eternal Truth","http://creativecommons.org/licenses/by-sa/3.0/","https://archive.org/details/toulp1"],
+    [3,"drum-and-bass","Psychadelik Pedestrian","Liquid Nitrogen","http://creativecommons.org/licenses/by-sa/3.0/","https://archive.org/details/toulp1"],
+    [3,"drum-and-bass","Psychadelik Pedestrian","Look To The Light","http://creativecommons.org/licenses/by-sa/3.0/","https://archive.org/details/toulp1"],
+    [3,"drum-and-bass","Psychadelik Pedestrian","Outer Self","http://creativecommons.org/licenses/by-sa/3.0/","https://archive.org/details/toulp1"],
+    [3,"drum-and-bass","Psychadelik Pedestrian","Sands Of Time","http://creativecommons.org/licenses/by-sa/3.0/","https://archive.org/details/toulp1"],
+    [3,"drum-and-bass","Sean Archibald","Asha","http://creativecommons.org/licenses/by/3.0/","https://archive.org/details/FNet045"],
+    [3,"drum-and-bass","Sean Archibald","Solid Smoke","http://creativecommons.org/licenses/by/3.0/","https://archive.org/details/FNet045"],
+    [3,"drum-and-bass","Serat","Breaking Rules","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/serat/flow-sessions/breaking-rules/"],
+    [3,"drum-and-bass","Soularflair","ACCELERATED MIND (drumnbass, electronica, fast, filmic)","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/Soularflair/cc-by-free-to-use-for-anything-1/accelerated-mind-drumnbass-electronica-fast-filmic/"],
+    [3,"drum-and-bass","Soularflair","EPOCHELLIPTIC (drum'n'bass, electronica, sense of journey)","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/Soularflair/cc-by-free-to-use-for-anything-1/epochelliptic-drumnbass-electronica-sense-of-journey/"],
+    [3,"drum-and-bass","Soularflair","MANIC KINETIC (electronica, drum'n'bass, experimental)","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/Soularflair/cc-by-free-to-use-for-anything-1/manic-kinetic-electronica-drumnbass-experimental/"],
+    [3,"drum-and-bass","T-Rex Cyborg","Chemical Burn","https://creativecommons.org/licenses/by-sa/4.0/","https://archive.org/details/t-rex-cyborg-chemical-burn"],
+    [3,"drum-and-bass","TOMMASO CROCE","Acid Test","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/Dilating_Times/cycles-trax-vol-10-colossus/acid-test/"],
+    [3,"drum-and-bass","TOMMASO CROCE","Salami","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/Dilating_Times/voyages/salami/"],
+    [3,"drum-and-bass","TOMMASO CROCE","Summertime Forever","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/Dilating_Times/voyages/summertime-forever/"],
+    [3,"drum-and-bass","legacyAlli","For Adelaide","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/legacyalli/legacyalli-2025/for-adelaide/"],
+    [3,"drum-and-bass","legacyAlli","The Camouflage","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/legacyalli/legacyalli-2026/the-camouflage/"],
+    [3,"drum-and-bass","legacyAlli","We'll See What's Next","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/legacyalli/legacyalli-2025/well-see-whats-next/"],
+    [3,"drum-and-bass","voide","canary","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/voide/soft-retaliation/canary/"],
+    [3,"drum-and-bass","voide","crane","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/voide/soft-retaliation/crane/"],
+    [3,"drum-and-bass","voide","robin","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/voide/soft-retaliation/robin/"],
+    [3,"hip-hop-strumentale","Loyalty Freak Music","Beach","CC0 1.0","https://archive.org/details/LoyaltyFreakMusicMELODIESWITHABEAT2018030251947223"],
+    [3,"hip-hop-strumentale","Loyalty Freak Music","Hangover","CC0 1.0","https://archive.org/details/LoyaltyFreakMusicMELODIESWITHABEAT2018030251947223"],
+    [3,"hip-hop-strumentale","Loyalty Freak Music","Love Her","CC0 1.0","https://archive.org/details/LoyaltyFreakMusicMELODIESWITHABEAT2018030251947223"],
+    [3,"hip-hop-strumentale","Loyalty Freak Music","Love Him","CC0 1.0","https://archive.org/details/LoyaltyFreakMusicMELODIESWITHABEAT2018030251947223"],
+    [3,"hip-hop-strumentale","Loyalty Freak Music","Old Saga","CC0 1.0","https://archive.org/details/LoyaltyFreakMusicMELODIESWITHABEAT2018030251947223"],
+    [3,"hip-hop-strumentale","Loyalty Freak Music","Shoepop","CC0 1.0","https://archive.org/details/LoyaltyFreakMusicMELODIESWITHABEAT2018030251947223"],
+    [3,"hip-hop-strumentale","Loyalty Freak Music","Softly","CC0 1.0","https://archive.org/details/LoyaltyFreakMusicMELODIESWITHABEAT2018030251947223"],
+    [3,"hip-hop-strumentale","Loyalty Freak Music","Standing","CC0 1.0","https://archive.org/details/LoyaltyFreakMusicMELODIESWITHABEAT2018030251947223"],
+    [3,"hip-hop-strumentale","Loyalty Freak Music","Sweet Me","CC0 1.0","https://archive.org/details/LoyaltyFreakMusicMELODIESWITHABEAT2018030251947223"],
+    [3,"hip-hop-strumentale","Loyalty Freak Music","Sweet They","CC0 1.0","https://archive.org/details/LoyaltyFreakMusicMELODIESWITHABEAT2018030251947223"],
+    [3,"hip-hop-strumentale","Loyalty Freak Music","Sweet You","CC0 1.0","https://archive.org/details/LoyaltyFreakMusicMELODIESWITHABEAT2018030251947223"],
+    [3,"hip-hop-strumentale","Loyalty Freak Music","Untitled","CC0 1.0","https://archive.org/details/LoyaltyFreakMusicMELODIESWITHABEAT2018030251947223"],
+    [3,"hip-hop-strumentale","Loyalty Freak Music","Work","CC0 1.0","https://archive.org/details/LoyaltyFreakMusicMELODIESWITHABEAT2018030251947223"],
+    [3,"hip-hop-strumentale","Purrple Cat","Another Dimension","CC BY 4.0","https://archive.org/details/purrplecat-a-good-book"],
+    [3,"hip-hop-strumentale","Purrple Cat","Ball of Yarn","CC BY 4.0","https://archive.org/details/purrplecat-cat-nap"],
+    [3,"hip-hop-strumentale","Purrple Cat","Beach Bonfire","CC BY 4.0","https://archive.org/details/purrplecat-pelagic-journey"],
+    [3,"hip-hop-strumentale","Purrple Cat","Beach Resort","CC BY 4.0","https://archive.org/details/purrplecat-just-relax"],
+    [3,"hip-hop-strumentale","Purrple Cat","Bird Watching","CC BY 4.0","https://archive.org/details/purrplecat-cat-nap"],
+    [3,"hip-hop-strumentale","Purrple Cat","Bookworm","CC BY 4.0","https://archive.org/details/purrplecat-a-good-book"],
+    [3,"hip-hop-strumentale","Purrple Cat","Bubbles","CC BY 4.0","https://archive.org/details/purrplecat-pelagic-journey"],
+    [3,"hip-hop-strumentale","Purrple Cat","Cardboard Box Adventure","CC BY 4.0","https://archive.org/details/purrplecat-cat-nap"],
+    [3,"hip-hop-strumentale","Purrple Cat","Cat Nap","CC BY 4.0","https://archive.org/details/purrplecat-cat-nap"],
+    [3,"hip-hop-strumentale","Purrple Cat","Cat Nip Daze","CC BY 4.0","https://archive.org/details/purrplecat-cat-nap"],
+    [3,"hip-hop-strumentale","Purrple Cat","Coffee Jelly","CC BY 4.0","https://archive.org/details/purrplecat-a-good-book"],
+    [3,"hip-hop-strumentale","Purrple Cat","Disassociate","CC BY 4.0","https://archive.org/details/purrplecat-just-relax"],
+    [3,"hip-hop-strumentale","Purrple Cat","Empty Food Bowl","CC BY 4.0","https://archive.org/details/purrplecat-cat-nap"],
+    [3,"hip-hop-strumentale","Purrple Cat","Fake Mustache","CC BY 4.0","https://archive.org/details/purrplecat-a-good-book"],
+    [3,"hip-hop-strumentale","Purrple Cat","Foggy Window","CC BY 4.0","https://archive.org/details/purrplecat-just-relax"],
+    [3,"hip-hop-strumentale","Purrple Cat","Getting a Haircut","CC BY 4.0","https://archive.org/details/purrplecat-just-relax"],
+    [3,"hip-hop-strumentale","Purrple Cat","Goodbye, I Hope We Meet Again","CC BY 4.0","https://archive.org/details/purrplecat-nostalgia-and-moving-on"],
+    [3,"hip-hop-strumentale","Purrple Cat","Happy","CC BY 4.0","https://archive.org/details/purrplecat-a-good-book"],
+    [3,"hip-hop-strumentale","Purrple Cat","Hiding In My Room Until Everyone Leaves","CC BY 4.0","https://archive.org/details/purrplecat-nostalgia-and-moving-on"],
+    [3,"hip-hop-strumentale","Purrple Cat","I Can't Breathe","CC BY 4.0","https://archive.org/details/purrplecat-nostalgia-and-moving-on"],
+    [3,"hip-hop-strumentale","Purrple Cat","I Have Too Many Feelings","CC BY 4.0","https://archive.org/details/purrplecat-a-good-book"],
+    [3,"hip-hop-strumentale","Purrple Cat","I Miss You","CC BY 4.0","https://archive.org/details/purrplecat-nostalgia-and-moving-on"],
+    [3,"hip-hop-strumentale","Purrple Cat","Just Relax","CC BY 4.0","https://archive.org/details/purrplecat-just-relax"],
+    [3,"hip-hop-strumentale","Purrple Cat","Loading Screen","CC BY 4.0","https://archive.org/details/purrplecat-nostalgia-and-moving-on"],
+    [3,"hip-hop-strumentale","Purrple Cat","Look On The Bright Side","CC BY 4.0","https://archive.org/details/purrplecat-just-relax"],
+    [3,"hip-hop-strumentale","Purrple Cat","Manifestations Of The Heart","CC BY 4.0","https://archive.org/details/purrplecat-nostalgia-and-moving-on"],
+    [3,"hip-hop-strumentale","Purrple Cat","Pelagic Journey","CC BY 4.0","https://archive.org/details/purrplecat-pelagic-journey"],
+    [3,"hip-hop-strumentale","Purrple Cat","Purr Box","CC BY 4.0","https://archive.org/details/purrplecat-cat-nap"],
+    [3,"hip-hop-strumentale","Purrple Cat","Quiet Night","CC BY 4.0","https://archive.org/details/purrplecat-just-relax"],
+    [3,"hip-hop-strumentale","Purrple Cat","Remembering All The Good Times","CC BY 4.0","https://archive.org/details/purrplecat-nostalgia-and-moving-on"],
+    [3,"hip-hop-strumentale","Purrple Cat","Riding My Bike to the End of the World","CC BY 4.0","https://archive.org/details/purrplecat-just-relax"],
+    [3,"hip-hop-strumentale","Purrple Cat","Road Trip","CC BY 4.0","https://archive.org/details/purrplecat-just-relax"],
+    [3,"hip-hop-strumentale","Purrple Cat","Sad Ending","CC BY 4.0","https://archive.org/details/purrplecat-a-good-book"],
+    [3,"hip-hop-strumentale","Purrple Cat","Sigh","CC BY 4.0","https://archive.org/details/purrplecat-nostalgia-and-moving-on"],
+    [3,"hip-hop-strumentale","Purrple Cat","Summer Crush","CC BY 4.0","https://archive.org/details/purrplecat-a-good-book"],
+    [3,"hip-hop-strumentale","Purrple Cat","Sunlit Shore","CC BY 4.0","https://archive.org/details/purrplecat-pelagic-journey"],
+    [3,"hip-hop-strumentale","Purrple Cat","Swimming With Whales","CC BY 4.0","https://archive.org/details/purrplecat-pelagic-journey"],
+    [3,"hip-hop-strumentale","Purrple Cat","Taking a Bath And Jumping Into Bed","CC BY 4.0","https://archive.org/details/purrplecat-nostalgia-and-moving-on"],
+    [3,"hip-hop-strumentale","Purrple Cat","The Golden Ratio","CC BY 4.0","https://archive.org/details/purrplecat-just-relax"],
+    [3,"hip-hop-strumentale","Purrple Cat","The Red Dot","CC BY 4.0","https://archive.org/details/purrplecat-cat-nap"],
+    [3,"hip-hop-strumentale","Purrple Cat","Tiny Ballerina","CC BY 4.0","https://archive.org/details/purrplecat-a-good-book"],
+    [3,"hip-hop-strumentale","Purrple Cat","Treat Time","CC BY 4.0","https://archive.org/details/purrplecat-cat-nap"],
+    [3,"hip-hop-strumentale","Purrple Cat","Turtle Sandbox","CC BY 4.0","https://archive.org/details/purrplecat-nostalgia-and-moving-on"],
+    [3,"hip-hop-strumentale","Purrple Cat","Wait What","CC BY 4.0","https://archive.org/details/purrplecat-a-good-book"],
+    [3,"hip-hop-strumentale","Purrple Cat","Wispy Whiskers","CC BY 4.0","https://archive.org/details/purrplecat-cat-nap"],
+    [3,"rap-strumentale","Audionautix (Jason Shaw)","Hip Hop 1 No Vocal","CC BY 3.0","https://archive.org/details/audionautix-mirror"],
+    [3,"rap-strumentale","Audionautix (Jason Shaw)","Top 40 Rap","CC BY 3.0","https://archive.org/details/audionautix-mirror"],
+    [3,"rap-strumentale","Audionautix (Jason Shaw)","Trap Bed","CC BY 3.0","https://archive.org/details/audionautix-mirror"],
+    [3,"rap-strumentale","BenJamin Banger","#BenGotThisShitKnockinTho","CC BY-SA 4.0","https://archive.org/details/BenjaminBanger"],
+    [3,"rap-strumentale","BenJamin Banger","Been Been","CC BY-SA 4.0","https://archive.org/details/BenjaminBanger"],
+    [3,"rap-strumentale","BenJamin Banger","Bobby Drake","CC BY-SA 4.0","https://archive.org/details/BenGotThisShitKnockinTho"],
+    [3,"rap-strumentale","BenJamin Banger","Bounce","CC BY-SA 4.0","https://archive.org/details/BenjaminBanger"],
+    [3,"rap-strumentale","BenJamin Banger","Church","CC BY-SA 4.0","https://archive.org/details/BenjaminBanger"],
+    [3,"rap-strumentale","BenJamin Banger","Freestyle 39","CC BY-SA 4.0","https://archive.org/details/BenGotThisShitKnockinTho"],
+    [3,"rap-strumentale","BenJamin Banger","JB","CC BY-SA 4.0","https://archive.org/details/BenjaminBanger"],
+    [3,"rap-strumentale","BenJamin Banger","June","CC BY-SA 4.0","https://archive.org/details/BenGotThisShitKnockinTho"],
+    [3,"rap-strumentale","BenJamin Banger","Jungle","CC BY-SA 4.0","https://archive.org/details/BenGotThisShitKnockinTho"],
+    [3,"rap-strumentale","BenJamin Banger","New Horizons (Final) (1)","CC BY-SA 4.0","https://archive.org/details/BenGotThisShitKnockinTho"],
+    [3,"rap-strumentale","BenJamin Banger","Not The Cypher","CC BY-SA 4.0","https://archive.org/details/BenjaminBanger"],
+    [3,"rap-strumentale","BenJamin Banger","Stella","CC BY-SA 4.0","https://archive.org/details/BenjaminBanger"],
+    [3,"rap-strumentale","BenJamin Banger","Wave Emoji","CC BY-SA 4.0","https://archive.org/details/BenjaminBanger"],
+    [3,"rap-strumentale","BenJamin Banger","Whiste (76 bpm) (1)","CC BY-SA 4.0","https://archive.org/details/BenGotThisShitKnockinTho"],
+    [3,"rap-strumentale","Kevin MacLeod","Dream Catcher","CC BY 4.0","https://incompetech.com/music/royalty-free/full_list.html"],
+    [3,"rap-strumentale","Loyalty Freak Music","Chillin with a drink at the club","CC0 1.0","https://archive.org/details/LoyaltyFreakMusicTOCHILLANDSTAYAWAKE20170923132621469"],
+    [3,"rap-strumentale","Loyalty Freak Music","Coexistenz","CC0 1.0","https://archive.org/details/LoyaltyFreakMusicTOCHILLANDSTAYAWAKE20170923132621469"],
+    [3,"rap-strumentale","Loyalty Freak Music","Dancing Fool","CC0 1.0","https://archive.org/details/LoyaltyFreakMusic-INSTRUMENTALRBBEATSTOSINGORRAPON"],
+    [3,"rap-strumentale","Loyalty Freak Music","Dirty shoes blues","CC0 1.0","https://archive.org/details/LoyaltyFreakMusic-INSTRUMENTALRBBEATSTOSINGORRAPON"],
+    [3,"rap-strumentale","Loyalty Freak Music","Don't listen to the words they say","CC0 1.0","https://archive.org/details/LoyaltyFreakMusic-INSTRUMENTALRBBEATSTOSINGORRAPON"],
+    [3,"rap-strumentale","Loyalty Freak Music","Enby","CC0 1.0","https://archive.org/details/LoyaltyFreakMusic-INSTRUMENTALRBBEATSTOSINGORRAPON"],
+    [3,"rap-strumentale","Loyalty Freak Music","Everyone","CC0 1.0","https://archive.org/details/LoyaltyFreakMusicTOCHILLANDSTAYAWAKE20170923132621469"],
+    [3,"rap-strumentale","Loyalty Freak Music","Friend to friend","CC0 1.0","https://archive.org/details/LoyaltyFreakMusic-INSTRUMENTALRBBEATSTOSINGORRAPON"],
+    [3,"rap-strumentale","Loyalty Freak Music","Harsh Love","CC0 1.0","https://archive.org/details/LoyaltyFreakMusic-INSTRUMENTALRBBEATSTOSINGORRAPON"],
+    [3,"rap-strumentale","Loyalty Freak Music","Hope and Love","CC0 1.0","https://archive.org/details/LoyaltyFreakMusic-INSTRUMENTALRBBEATSTOSINGORRAPON"],
+    [3,"rap-strumentale","Loyalty Freak Music","I care","CC0 1.0","https://archive.org/details/LoyaltyFreakMusic-INSTRUMENTALRBBEATSTOSINGORRAPON"],
+    [3,"rap-strumentale","Loyalty Freak Music","Let's be serious a second","CC0 1.0","https://archive.org/details/LoyaltyFreakMusic-INSTRUMENTALRBBEATSTOSINGORRAPON"],
+    [3,"rap-strumentale","Loyalty Freak Music","Monarch of the street","CC0 1.0","https://archive.org/details/LoyaltyFreakMusicTOCHILLANDSTAYAWAKE20170923132621469"],
+    [3,"rap-strumentale","Loyalty Freak Music","People are spinning","CC0 1.0","https://archive.org/details/LoyaltyFreakMusicTOCHILLANDSTAYAWAKE20170923132621469"],
+    [3,"rap-strumentale","Loyalty Freak Music","Sensual Melancholia","CC0 1.0","https://archive.org/details/LoyaltyFreakMusic-INSTRUMENTALRBBEATSTOSINGORRAPON"],
+    [3,"rap-strumentale","Loyalty Freak Music","Slow Pogo","CC0 1.0","https://archive.org/details/LoyaltyFreakMusic-INSTRUMENTALRBBEATSTOSINGORRAPON"],
+    [3,"rap-strumentale","Loyalty Freak Music","Summer Pride","CC0 1.0","https://archive.org/details/LoyaltyFreakMusic-INSTRUMENTALRBBEATSTOSINGORRAPON"],
+    [3,"rap-strumentale","Loyalty Freak Music","Sunglasses","CC0 1.0","https://archive.org/details/LoyaltyFreakMusic-INSTRUMENTALRBBEATSTOSINGORRAPON"],
+    [3,"rap-strumentale","Loyalty Freak Music","Talk to me","CC0 1.0","https://archive.org/details/LoyaltyFreakMusic-INSTRUMENTALRBBEATSTOSINGORRAPON"],
+    [3,"rap-strumentale","Loyalty Freak Music","The Decision","CC0 1.0","https://archive.org/details/LoyaltyFreakMusic-INSTRUMENTALRBBEATSTOSINGORRAPON"],
+    [3,"rap-strumentale","Loyalty Freak Music","The candle","CC0 1.0","https://archive.org/details/LoyaltyFreakMusic-INSTRUMENTALRBBEATSTOSINGORRAPON"],
+    [3,"rap-strumentale","Loyalty Freak Music","Traveling in your mind","CC0 1.0","https://archive.org/details/LoyaltyFreakMusicTOCHILLANDSTAYAWAKE20170923132621469"],
+    [3,"rap-strumentale","Loyalty Freak Music","Walking Shoes","CC0 1.0","https://archive.org/details/LoyaltyFreakMusic-INSTRUMENTALRBBEATSTOSINGORRAPON"],
+    [3,"rap-strumentale","Loyalty Freak Music","You know why","CC0 1.0","https://archive.org/details/LoyaltyFreakMusicTOCHILLANDSTAYAWAKE20170923132621469"],
+    [3,"rap-strumentale","sunsonjonobo","100Bpm Rapbeat Orgalsmooze","Public Domain (dedica PD su Internet Archive)","https://archive.org/details/mindcrack_beatpack_001"],
+    [3,"rap-strumentale","sunsonjonobo","Bazrap Chillermix 01","Public Domain (dedica PD su Internet Archive)","https://archive.org/details/mindcrack_beatpack_001"],
+    [3,"rap-strumentale","sunsonjonobo","Do Da Beat Def Cut Mix","Public Domain (dedica PD su Internet Archive)","https://archive.org/details/mindcrack_beatpack_001"],
+    [3,"rap-strumentale","sunsonjonobo","Grimemime","Public Domain (dedica PD su Internet Archive)","https://archive.org/details/mindcrack_beatpack_001"],
+    [3,"rap-strumentale","sunsonjonobo","Hard Hoop Hood Loops 001","Public Domain (dedica PD su Internet Archive)","https://archive.org/details/mindcrack_beatpack_001"],
+    [3,"rap-strumentale","sunsonjonobo","Hype Hoop To The End Version 002 Beat 84Bars Isrsrbrr","Public Domain (dedica PD su Internet Archive)","https://archive.org/details/mindcrack_beatpack_001"],
+    [3,"rap-strumentale","sunsonjonobo","Rapzap Instrumental","Public Domain (dedica PD su Internet Archive)","https://archive.org/details/mindcrack_beatpack_001"],
+    [4,"metal","Andy G. Cohen","Crunch Me Beautiful","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/Andy_G_Cohen/prisma/crunch-me-beautiful/"],
+    [4,"metal","Andy G. Cohen","Epoxy Resin","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/Andy_G_Cohen/prisma/epoxy-resin/"],
+    [4,"metal","Digi Hartatak","Anderstein Theme","http://creativecommons.org/licenses/by/3.0/us/","https://archive.org/details/Anderstein_Theme"],
+    [4,"metal","Ethos","Night of Betrayal","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/ethos/deserted/night-of-betrayal/"],
+    [4,"metal","Jono Bacon","Free Software Song 2 (Instrumental)","https://creativecommons.org/licenses/by-sa/3.0/","https://freemusicarchive.org/music/Jono_Bacon/Free_Software_Song/jonobacon-freesoftwaresong2-instrumental/"],
+    [4,"metal","Kevin MacLeod","Metalmania","http://creativecommons.org/licenses/by/4.0/","https://archive.org/details/KevinMacLeod_2019-04_Discography"],
+    [4,"metal","Kevin MacLeod","The Second Coming - Instrumental","http://creativecommons.org/licenses/by/4.0/","https://archive.org/details/KevinMacLeod_2019-04_Discography"],
+    [4,"metal","Koi-discovery","The Horrible Thing","https://creativecommons.org/publicdomain/zero/1.0/","https://freemusicarchive.org/music/koi-discovery/hypercube/the-horrible-thing/"],
+    [4,"metal","Loyalty Freak Music","EXTRA METAL","http://creativecommons.org/publicdomain/zero/1.0/","https://archive.org/details/LoyaltyFreakMusicHYPERMETAL2017122060804395"],
+    [4,"metal","Loyalty Freak Music","GIGA METAL","http://creativecommons.org/publicdomain/zero/1.0/","https://archive.org/details/LoyaltyFreakMusicHYPERMETAL2017122060804395"],
+    [4,"metal","Loyalty Freak Music","MAXI METAL","http://creativecommons.org/publicdomain/zero/1.0/","https://archive.org/details/LoyaltyFreakMusicHYPERMETAL2017122060804395"],
+    [4,"metal","Loyalty Freak Music","MEGA METAL","http://creativecommons.org/publicdomain/zero/1.0/","https://archive.org/details/LoyaltyFreakMusicHYPERMETAL2017122060804395"],
+    [4,"metal","Loyalty Freak Music","ULTIMATE METAL","http://creativecommons.org/publicdomain/zero/1.0/","https://archive.org/details/LoyaltyFreakMusicHYPERMETAL2017122060804395"],
+    [4,"metal","Loyalty Freak Music","ULTRA METAL","http://creativecommons.org/publicdomain/zero/1.0/","https://archive.org/details/LoyaltyFreakMusicHYPERMETAL2017122060804395"],
+    [4,"metal","METVSE Project","Apokalupsis","http://creativecommons.org/licenses/by/3.0/","https://archive.org/details/metvseproject"],
+    [4,"metal","METVSE Project","ChasedbyNightmare","http://creativecommons.org/licenses/by/3.0/","https://archive.org/details/metvseproject"],
+    [4,"metal","METVSE Project","Crushing the Euphobia","http://creativecommons.org/licenses/by/3.0/","https://archive.org/details/metvse2"],
+    [4,"metal","METVSE Project","Doomsday666","http://creativecommons.org/licenses/by/3.0/","https://archive.org/details/metvseproject"],
+    [4,"metal","METVSE Project","Evil Inside","http://creativecommons.org/licenses/by/3.0/","https://archive.org/details/metvse2"],
+    [4,"metal","METVSE Project","Haunted Soldier","http://creativecommons.org/licenses/by/3.0/","https://archive.org/details/metvse2"],
+    [4,"metal","Soularflair","A SCAR ON YOUR SOUL (jazz metal)","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/Soularflair/cc-by-free-to-use-for-anything-1/a-scar-on-your-soul-jazz-metal/"],
+    [4,"metal","Soularflair","AN HEROIC DOSE (progressive electronica with guitar)","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/Soularflair/cc-by-free-to-use-for-anything-1/an-heroic-dose-progressive-electronica-with-guitar/"],
+    [4,"metal","Soularflair","Clusterfuck Clownworld___(moody, dark, heavy, prog-metal)","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/Soularflair/cc-by-free-to-use-for-anything-1/clusterfuck-clownworld-moody-dark-heavy-prog-metal/"],
+    [4,"metal","Soularflair","EPICA  (epic progressive rock/metal instrumental)","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/Soularflair/cc-by-free-to-use-for-anything-1/epica-epic-progressive-rockmetal-instrumental/"],
+    [4,"metal","Soularflair","FRACTURED (Guitar) - progressive, emotive","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/Soularflair/cc-by-free-to-use-for-anything-1/fractured-guitar-progressive-emotive/"],
+    [4,"metal","Soularflair","LUDOVICO'S TECHNIQUE (electronica, soundtrack, rock, multi-genre)","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/Soularflair/cc-by-free-to-use-for-anything-1/ludovicos-technique-electronica-soundtrack-rock-multi-genre/"],
+    [4,"metal","Soularflair","MAY THE BRIDGES I BURN LIGHT THE WAY  (epic, progressive rock/metal)","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/Soularflair/cc-by-free-to-use-for-anything-1/may-the-bridges-i-burn-light-the-way-epic-progressive-rockmetal/"],
+    [4,"metal","Soularflair","Messianide (dark, heavy, metal, progressive)","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/Soularflair/cc-by-free-to-use-for-anything-1/messianide-dark-heavy-metal-progressive/"],
+    [4,"metal","Soularflair","NOT TODAY, SATAN (progressive metal, emotive, intense)","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/Soularflair/cc-by-free-to-use-for-anything-1/not-today-satan-progressive-metal-emotive-intense/"],
+    [4,"metal","Soularflair","REVELATION (epic, progressive metal, instrumental)","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/Soularflair/cc-by-free-to-use-for-anything-1/revelation-epic-progressive-metal-instrumental/"],
+    [4,"metal","Soularflair","SERPENTINE (dark, heavy, progressive)","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/Soularflair/cc-by-free-to-use-for-anything-1/serpentine-dark-heavy-progressive/"],
+    [4,"metal","Soularflair","SOUL PURPOSE  (hopeful, triumphant progressive rock)","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/Soularflair/cc-by-free-to-use-for-anything-1/soul-purpose-hopeful-triumphant-progressive-rock/"],
+    [4,"metal","Soularflair","Serenity NOW  (progressive metal, very ambitious, many sections)","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/Soularflair/cc-by-free-to-use-for-anything-1/serenity-now-progressive-metal-very-ambitious-many-sections/"],
+    [4,"metal","Soularflair","THE FOURTH TURNING (progressive metal, soundtrack, dark, frantic)","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/Soularflair/cc-by-free-to-use-for-anything-1/the-fourth-turning-progressive-metal-soundtrack-dark-frantic/"],
+    [4,"metal","Soularflair","The Horrors Persist But So Do I","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/Soularflair/cc-by-free-to-use-for-anything-1/the-horrors-persist-but-so-do-i/"],
+    [4,"metal","Soularflair","WHEN TIME IS LOST AND SELF IS FOUND (jazz-rock/metal with piano)","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/Soularflair/cc-by-free-to-use-for-anything-1/when-time-is-lost-and-self-is-found-jazz-rockmetal-with-piano/"],
+    [4,"metal","The Wanderer","The Sky","https://creativecommons.org/publicdomain/zero/1.0/","https://freemusicarchive.org/music/stranger/seven-elements/the-sky/"],
+    [4,"metal","Tommaso Motteran","Japanese Progressive Metal Battle Music | Sci-Fi Fantasy","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/tommaso-motteran/cinematic-studies-vol-1-tommaso-motteran/japanese-progressive-metal-battle-music-sci-fi-fantasy/"],
+    [4,"metal","Tri-Tachyon","The Spellbreaker","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/Tri-Tachyon/The_Spellbreaker_EP/The_Spellbreaker/"],
+    [4,"rock","Andy G. Cohen","Our Young Guts","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/Andy_G_Cohen/prisma/our-young-guts/"],
+    [4,"rock","Art Flower","Art Flower - Dobro HipHop","https://creativecommons.org/publicdomain/zero/1.0/","https://freemusicarchive.org/music/art-flower/dreamworld/art-flower-dobro-hiphop/"],
+    [4,"rock","Caleb Jerome Morales","Fade In - Community (instrumental)","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/caleb-jerome-morales/for-the-broader-community/fade-in-community-instrumental/"],
+    [4,"rock","Emilio Robot","L'Ombra del Colosso","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/emilio-robot/demo-tape/lombra-del-colosso/"],
+    [4,"rock","Franzi Kruth","Was für ne Scheiße (Instrumental)","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/franzi-kruth/love-is-art-vol-1-2/was-fur-ne-scheisse-instrumental/"],
+    [4,"rock","HoliznaCC0","Internal Panic","https://creativecommons.org/publicdomain/zero/1.0/","https://freemusicarchive.org/music/holiznacc0/waves-of-nostalgia-2/internal-panic/"],
+    [4,"rock","Jahzzar","Planet Zero","https://creativecommons.org/licenses/by-sa/3.0/","https://freemusicarchive.org/music/Jahzzar/1Up/Planet_Zero/"],
+    [4,"rock","Jesse Spillane","The Big Idea Machine","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/Jesse_Spillane/the-big-idea-machine/the-big-idea-machine/"],
+    [4,"rock","Kevin MacLeod","Big Rock","http://creativecommons.org/licenses/by/4.0/","https://archive.org/details/KevinMacLeod_2019-04_Discography"],
+    [4,"rock","Kevin MacLeod","Cool Rock","http://creativecommons.org/licenses/by/4.0/","https://archive.org/details/KevinMacLeod_2019-04_Discography"],
+    [4,"rock","Kevin MacLeod","Eighties Action","http://creativecommons.org/licenses/by/4.0/","https://archive.org/details/KevinMacLeod_2019-04_Discography"],
+    [4,"rock","Kevin MacLeod","Happy Bee (Surf)","http://creativecommons.org/licenses/by/4.0/","https://archive.org/details/KevinMacLeod_2019-04_Discography"],
+    [4,"rock","Kevin MacLeod","Hotrock","http://creativecommons.org/licenses/by/4.0/","https://archive.org/details/KevinMacLeod_2019-04_Discography"],
+    [4,"rock","Kevin MacLeod","Organic Grunge","http://creativecommons.org/licenses/by/4.0/","https://archive.org/details/KevinMacLeod_2019-04_Discography"],
+    [4,"rock","Kevin MacLeod","Surf Inspector","http://creativecommons.org/licenses/by/4.0/","https://archive.org/details/KevinMacLeod_2019-04_Discography"],
+    [4,"rock","Kevin MacLeod","Take the Lead","http://creativecommons.org/licenses/by/4.0/","https://archive.org/details/KevinMacLeod_2019-04_Discography"],
+    [4,"rock","Koi-discovery","Rouge-haine-les-9-âmes","https://creativecommons.org/publicdomain/zero/1.0/","https://freemusicarchive.org/music/koi-discovery/vortex-temporalis/rouge-haine-les-9-ames/"],
+    [4,"rock","Lemon Knife","Profiteers (Instrumental)","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/lemon-knife/lemon-knife-earth-instrumentals/profiteers-instrumental/"],
+    [4,"rock","Mr Smith","So Serious","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/mr-smith/kerplunk/so-serious/"],
+    [4,"rock","Music for Creators","Competition - Rock Extreme Sports","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/fretbound/sports-rock-background-music/competition-rock-extreme-sports/"],
+    [4,"rock","O.P.A.L.","Christin's Song","https://creativecommons.org/licenses/by-sa/4.0/","https://archive.org/details/opal-sleepless"],
+    [4,"rock","O.P.A.L.","Feu (Version 2)","https://creativecommons.org/licenses/by-sa/4.0/","https://archive.org/details/opal-sleepless"],
+    [4,"rock","O.P.A.L.","Malibu","https://creativecommons.org/licenses/by-sa/4.0/","https://archive.org/details/opal-pacific"],
+    [4,"rock","O.P.A.L.","Pismo","https://creativecommons.org/licenses/by-sa/4.0/","https://archive.org/details/opal-pacific"],
+    [4,"rock","O.P.A.L.","Wanderlust","https://creativecommons.org/licenses/by-sa/4.0/","https://archive.org/details/opal-sleepless"],
+    [4,"rock","Scott Holmes Music","Nights With Amber Lights","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/Scott_Holmes/Music_For_Media/2016081153258661/"],
+    [4,"rock","Sleeping Boats","Take Your Time Before You Take Mine","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/sleeping-boats/a-thousand-ways-of-modifying-life/take-your-time-before-you-take-mine/"],
+    [4,"rock","Soularflair","STILL  (post-rock, dark, moody, instrumental)","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/Soularflair/cc-by-free-to-use-for-anything-1/still-post-rock-dark-moody-instrumental/"],
+    [4,"rock","TOMMASO CROCE","Regola","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/Dilating_Times/trianguitar/regola/"],
+    [4,"rock","Taker 51","Madamemories","http://creativecommons.org/licenses/by-sa/3.0/","https://archive.org/details/hpr093_Taker51"],
+    [4,"rock","Taker 51","Memento Mori","http://creativecommons.org/licenses/by-sa/3.0/","https://archive.org/details/hpr093_Taker51"],
+    [4,"rock","Taker 51","Onofre","http://creativecommons.org/licenses/by-sa/3.0/","https://archive.org/details/hpr093_Taker51"],
+    [4,"rock","Taker 51","Pirámides En La Antártida","http://creativecommons.org/licenses/by-sa/3.0/","https://archive.org/details/hpr093_Taker51"],
+    [4,"rock","Taker 51","Supercell","http://creativecommons.org/licenses/by-sa/3.0/","https://archive.org/details/hpr093_Taker51"],
+    [4,"rock","The Manipulated Living","Storm Of Will","http://creativecommons.org/licenses/by-sa/3.0/","https://archive.org/details/plague041"],
+    [4,"rock","done with fish","End of the Road","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/done-with-fish/last-words-vol-1/end-of-the-road-1/"],
+    [4,"rock","legacyAlli","You Don't Have To Go It Alone","https://creativecommons.org/licenses/by/4.0/","https://freemusicarchive.org/music/legacyalli/legacyalli-2025/you-dont-have-to-go-it-alone/"]
+  ];
+  var CREDIT_BANDS = ["morning", "afternoon", "sunset", "evening", "night"];
+  var CREDIT_BAND_TIMES = ["06:00 – 10:00", "10:00 – 15:00", "15:00 – 19:00", "19:00 – 23:00", "23:00 – 06:00"];
+  var CREDIT_GENRES = ["jazz", "blues", "funk", "reggae-strumentale", "dub", "giapponese", "classica", "hip-hop-strumentale", "rap-strumentale", "drum-and-bass", "rock", "metal"];
+  var GENRE_LABELS = {
+    it:{jazz:"Jazz",blues:"Blues",funk:"Funk","reggae-strumentale":"Reggae strumentale",dub:"Dub",giapponese:"Giapponese strumentale",classica:"Classica","hip-hop-strumentale":"Hip hop strumentale","rap-strumentale":"Rap strumentale","drum-and-bass":"Drum and Bass",rock:"Rock strumentale",metal:"Metal strumentale"},
+    en:{jazz:"Jazz",blues:"Blues",funk:"Funk","reggae-strumentale":"Instrumental reggae",dub:"Dub",giapponese:"Instrumental Japanese",classica:"Classical","hip-hop-strumentale":"Instrumental hip hop","rap-strumentale":"Instrumental rap","drum-and-bass":"Drum and Bass",rock:"Instrumental rock",metal:"Instrumental metal"},
+    fr:{jazz:"Jazz",blues:"Blues",funk:"Funk","reggae-strumentale":"Reggae instrumental",dub:"Dub",giapponese:"Japonais instrumental",classica:"Classique","hip-hop-strumentale":"Hip hop instrumental","rap-strumentale":"Rap instrumental","drum-and-bass":"Drum and Bass",rock:"Rock instrumental",metal:"Metal instrumental"},
+    de:{jazz:"Jazz",blues:"Blues",funk:"Funk","reggae-strumentale":"Instrumentaler Reggae",dub:"Dub",giapponese:"Instrumentales Japanisch",classica:"Klassik","hip-hop-strumentale":"Instrumentaler Hip Hop","rap-strumentale":"Instrumentaler Rap","drum-and-bass":"Drum and Bass",rock:"Instrumentaler Rock",metal:"Instrumentaler Metal"}
+  };
+  var creditsSearch = document.getElementById("creditsSearch");
+  var creditsBand = document.getElementById("creditsBand");
+  var creditsGenre = document.getElementById("creditsGenre");
+  var creditsRows = document.getElementById("creditsRows");
+  var creditsCount = document.getElementById("creditsCount");
+  var creditsInitialized = false;
+
+  function genreLabel(genre){
+    return (GENRE_LABELS[lang] && GENRE_LABELS[lang][genre]) || genre;
+  }
+  function bandLabel(index){
+    return CREDIT_BAND_TIMES[index] + " · " + t(slotTitleKey[CREDIT_BANDS[index]]);
+  }
+  function normalizeSearch(value){
+    return String(value || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+  function licenseLabel(license){
+    var match = String(license).match(/creativecommons\.org\/(licenses|publicdomain)\/([^/]+)(?:\/([^/]+))?(?:\/([^/]+))?/i);
+    if (!match) return license;
+    if (match[1].toLowerCase() === "publicdomain") return "CC0 " + (match[3] || "1.0");
+    var type = match[2].toUpperCase();
+    var version = match[3] || "";
+    var region = match[4] && !/^(legalcode|deed)/i.test(match[4]) ? " " + match[4].toUpperCase() : "";
+    return "CC " + type + (version ? " " + version : "") + region;
+  }
+  function fillCreditsOptions(){
+    if (!creditsBand || !creditsGenre) return;
+    var selectedBand = creditsBand.value || "all";
+    var selectedGenre = creditsGenre.value || "all";
+    creditsBand.innerHTML = "";
+    creditsGenre.innerHTML = "";
+    var allBand = document.createElement("option");
+    allBand.value = "all";
+    allBand.textContent = t("creditsAllBands");
+    creditsBand.appendChild(allBand);
+    CREDIT_BANDS.forEach(function(band, index){
+      var option = document.createElement("option");
+      option.value = String(index);
+      option.textContent = bandLabel(index);
+      creditsBand.appendChild(option);
+    });
+    var allGenre = document.createElement("option");
+    allGenre.value = "all";
+    allGenre.textContent = t("creditsAllGenres");
+    creditsGenre.appendChild(allGenre);
+    CREDIT_GENRES.forEach(function(genre){
+      var option = document.createElement("option");
+      option.value = genre;
+      option.textContent = genreLabel(genre);
+      creditsGenre.appendChild(option);
+    });
+    creditsBand.value = selectedBand;
+    creditsGenre.value = selectedGenre;
+  }
+  function renderCreditsStats(){
+    var total = document.getElementById("creditsTotal");
+    var artists = document.getElementById("creditsArtists");
+    var hours = document.getElementById("creditsHours");
+    if (total) total.textContent = String(CREDITS.length);
+    if (artists) {
+      var seen = {};
+      CREDITS.forEach(function(row){ seen[row[2]] = true; });
+      artists.textContent = String(Object.keys(seen).length);
+    }
+    if (hours) {
+      try {
+        hours.textContent = new Intl.NumberFormat(lang === "it" ? "it-IT" : lang, {
+          minimumFractionDigits:2, maximumFractionDigits:2
+        }).format(34.83);
+      } catch (e) { hours.textContent = "34.83"; }
+    }
+  }
+  function renderCredits(){
+    if (!creditsRows || !creditsCount) return;
+    creditsInitialized = true;
+    var query = normalizeSearch(creditsSearch ? creditsSearch.value.trim() : "");
+    var band = creditsBand ? creditsBand.value : "all";
+    var genre = creditsGenre ? creditsGenre.value : "all";
+    var filtered = CREDITS.filter(function(row){
+      if (band !== "all" && row[0] !== Number(band)) return false;
+      if (genre !== "all" && row[1] !== genre) return false;
+      if (query && normalizeSearch(row[2] + " " + row[3]).indexOf(query) === -1) return false;
+      return true;
+    });
+    creditsCount.innerHTML = "";
+    var countStrong = document.createElement("strong");
+    countStrong.textContent = t("creditsCount").replace("{shown}", String(filtered.length)).replace("{total}", String(CREDITS.length));
+    creditsCount.appendChild(countStrong);
+    creditsRows.innerHTML = "";
+    if (!filtered.length) {
+      var empty = document.createElement("div");
+      empty.className = "credits-empty";
+      empty.textContent = t("creditsEmpty");
+      creditsRows.appendChild(empty);
+      return;
+    }
+    var fragment = document.createDocumentFragment();
+    filtered.forEach(function(row){
+      var article = document.createElement("article");
+      article.className = "credit-row";
+
+      var track = document.createElement("div");
+      track.className = "credit-track";
+      var title = document.createElement("strong");
+      title.textContent = row[3];
+      var artist = document.createElement("span");
+      artist.textContent = row[2];
+      track.appendChild(title);
+      track.appendChild(artist);
+
+      var bandGenre = document.createElement("div");
+      bandGenre.className = "credit-band";
+      var bandName = document.createElement("span");
+      bandName.className = "credit-band-name";
+      bandName.textContent = bandLabel(row[0]);
+      var genreName = document.createElement("span");
+      genreName.className = "credit-genre";
+      genreName.textContent = genreLabel(row[1]);
+      bandGenre.appendChild(bandName);
+      bandGenre.appendChild(genreName);
+
+      var license = document.createElement("div");
+      license.className = "credit-license";
+      if (/^https?:\/\//i.test(row[4])) {
+        var licenseLink = document.createElement("a");
+        licenseLink.href = row[4];
+        licenseLink.target = "_blank";
+        licenseLink.rel = "noopener";
+        licenseLink.textContent = licenseLabel(row[4]);
+        licenseLink.title = row[4];
+        license.appendChild(licenseLink);
+      } else {
+        license.textContent = row[4];
+      }
+
+      var source = document.createElement("a");
+      source.className = "credit-source";
+      source.href = row[5];
+      source.target = "_blank";
+      source.rel = "noopener";
+      source.textContent = t("creditsSourceLink") + " ↗";
+      source.setAttribute("aria-label", t("creditsSourceLink") + ": " + row[2] + " — " + row[3]);
+
+      article.appendChild(track);
+      article.appendChild(bandGenre);
+      article.appendChild(license);
+      article.appendChild(source);
+      fragment.appendChild(article);
+    });
+    creditsRows.appendChild(fragment);
+  }
+  function refreshCreditsLanguage(){
+    fillCreditsOptions();
+    renderCreditsStats();
+    if (creditsInitialized) renderCredits();
+  }
+  if (creditsSearch) creditsSearch.addEventListener("input", renderCredits);
+  if (creditsBand) creditsBand.addEventListener("change", renderCredits);
+  if (creditsGenre) creditsGenre.addEventListener("change", renderCredits);
+  var creditsReset = document.getElementById("creditsReset");
+  if (creditsReset) {
+    creditsReset.addEventListener("click", function(){
+      if (creditsSearch) creditsSearch.value = "";
+      if (creditsBand) creditsBand.value = "all";
+      if (creditsGenre) creditsGenre.value = "all";
+      renderCredits();
+      if (creditsSearch) creditsSearch.focus();
+    });
+  }
+
   /* ---------- navigazione app (viste) ---------- */
-  var VIEWS = ["home", "palinsesto", "programmi", "podcast", "altro"];
+  var VIEWS = ["home", "palinsesto", "programmi", "podcast", "crediti", "altro"];
   function showView(name, anchor){
     if (VIEWS.indexOf(name) === -1) name = "home";
     document.querySelectorAll("[data-view]").forEach(function(el){
@@ -2180,6 +3234,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 6px}
     document.querySelectorAll("[data-view-btn]").forEach(function(b){
       b.setAttribute("aria-selected", b.getAttribute("data-view-btn") === name ? "true" : "false");
     });
+    if (name === "crediti") renderCredits();
     try {
       if (window.location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
     } catch (e) {}
@@ -2210,7 +3265,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 6px}
   setupMediaSession();
   applyLang(lang);
   if (configuredUrl) startMetadata();
-  setInterval(renderSchedule, 60000);
+  setInterval(function(){ renderSchedule(); renderTrack(); }, 20000);
 })();
 </script>
 </body>
