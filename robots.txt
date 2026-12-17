@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://peppemvolpe-oss.github.io/Fox-Radio/sitemap.xml
